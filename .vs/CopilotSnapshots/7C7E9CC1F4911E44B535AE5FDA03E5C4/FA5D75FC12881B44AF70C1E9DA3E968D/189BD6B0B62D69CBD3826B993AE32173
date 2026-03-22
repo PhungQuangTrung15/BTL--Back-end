@@ -1,0 +1,93 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class AccessoryTypeController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryTypeController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            var types = _context.AccessoryTypes
+                .Include(t => t.Accessories)
+                .OrderBy(t => t.TypeName)
+                .ToList();
+
+            ViewBag.TotalAccessories = _context.Accessories.Count();
+            return View(types);
+        }
+
+        public IActionResult Create()
+        {
+            return View(new AccessoryType());
+        }
+
+        [HttpPost]
+        public IActionResult Create(AccessoryType accessoryType)
+        {
+            if (!ModelState.IsValid)
+                return View(accessoryType);
+
+            _context.AccessoryTypes.Add(accessoryType);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var accessoryType = _context.AccessoryTypes.Find(id);
+            if (accessoryType == null)
+                return NotFound();
+
+            return View(accessoryType);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, AccessoryType accessoryType)
+        {
+            if (id != accessoryType.AccessoryTypeId)
+                return BadRequest();
+
+            if (!ModelState.IsValid)
+                return View(accessoryType);
+
+            var existing = _context.AccessoryTypes.Find(id);
+            if (existing == null)
+                return NotFound();
+
+            existing.TypeName = accessoryType.TypeName;
+            existing.Icon = accessoryType.Icon;
+            existing.Description = accessoryType.Description;
+
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var accessoryType = _context.AccessoryTypes.Find(id);
+            if (accessoryType != null)
+            {
+                var inUse = _context.Accessories.Any(a => a.AccessoryTypeId == id);
+                if (inUse)
+                {
+                    TempData["ErrorMessage"] = "Không thể xóa vì loại phụ kiện đang được sử dụng.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                _context.AccessoryTypes.Remove(accessoryType);
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Đã xóa loại phụ kiện.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

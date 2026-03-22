@@ -1,0 +1,443 @@
+﻿@model WebDienThoai.Models.Accessory
+
+@{
+    var relatedAccessories = ViewBag.RelatedAccessories as List<WebDienThoai.Models.Accessory> ?? new List<WebDienThoai.Models.Accessory>();
+    var compatibleProducts = Model.ProductAccessories?.Select(pa => pa.Product).Where(p => p != null).ToList() ?? new List<WebDienThoai.Models.Product?>();
+    var mainPrice = Model.SalePrice.HasValue && Model.SalePrice > 0 ? Model.SalePrice.Value : Model.Price;
+    var hasDiscount = Model.SalePrice.HasValue && Model.SalePrice > 0 && Model.Price > 0;
+}
+
+<style>
+    .accessory-details {
+        display: grid;
+        gap: 20px;
+    }
+
+    .accessory-breadcrumb {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .accessory-breadcrumb a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+    .detail-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 24px;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        padding: 24px;
+    }
+
+    .detail-gallery,
+    .detail-info,
+    .detail-section {
+        background: #fff;
+    }
+
+    .detail-image {
+        aspect-ratio: 1 / 1;
+        background: linear-gradient(135deg, #f5f5f7 0%, #eceff4 100%);
+        border: 1px solid #e8e8e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .type-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(102, 126, 234, 0.95);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .detail-title {
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .detail-subtitle {
+        color: #666;
+        margin-bottom: 18px;
+    }
+
+    .price-box {
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .price-current {
+        font-size: 34px;
+        font-weight: 900;
+        color: #d39b00;
+    }
+
+    .price-original {
+        margin-left: 10px;
+        font-size: 18px;
+        color: #888;
+        text-decoration: line-through;
+    }
+
+    .discount-badge {
+        display: inline-flex;
+        margin-top: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #fff7e6;
+        color: #b57b00;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .spec-item {
+        background: #f8f8f8;
+        border: 1px solid #ececec;
+        padding: 14px;
+    }
+
+    .spec-label {
+        font-size: 12px;
+        color: #777;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 6px;
+        font-weight: 700;
+    }
+
+    .spec-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .description-box {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        padding: 18px;
+        line-height: 1.7;
+        color: #444;
+    }
+
+    .action-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary-custom,
+    .btn-secondary-custom {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 6px;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+    }
+
+    .btn-primary-custom {
+        background: #667eea;
+        color: #fff;
+    }
+
+    .btn-secondary-custom {
+        background: #f5f5f7;
+        color: #333;
+        border: 1px solid #e5e5ea;
+    }
+
+    .section-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-bottom: none;
+        padding: 12px 16px;
+    }
+
+    .section-title-row h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+    }
+
+    .related-card {
+        border-right: 1px solid #eee;
+        border-top: 1px solid #eee;
+        padding: 14px;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s ease;
+    }
+
+    .related-card:hover {
+        background: #fff9e1;
+    }
+
+    .related-image {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .related-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .related-name {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.4;
+        min-height: 40px;
+        margin-bottom: 8px;
+    }
+
+    .related-meta {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .empty-related {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        padding: 20px;
+        color: #777;
+    }
+
+    @@media (max-width: 992px) {
+        .detail-panel {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-title {
+            font-size: 26px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .spec-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .price-current {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="accessory-details">
+    <div class="accessory-breadcrumb">
+        <a asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Trang chủ</a>
+        <span> / </span>
+        <a asp-controller="Accessory" asp-action="Index">Phụ kiện</a>
+        <span> / </span>
+        <span class="fw-bold">@Model.AccessoryName</span>
+    </div>
+
+    <div class="detail-panel">
+        <div class="detail-gallery">
+            <div class="detail-image">
+                @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="@Model.AccessoryName" />
+                }
+                else
+                {
+                    <i class="fas fa-image" style="font-size: 64px; color: #cfcfcf;"></i>
+                }
+
+                @if (Model.AccessoryType != null)
+                {
+                    <span class="type-badge">@Model.AccessoryType.TypeName</span>
+                }
+            </div>
+        </div>
+
+        <div class="detail-info">
+            <h1 class="detail-title">@Model.AccessoryName</h1>
+            <div class="detail-subtitle">
+                <i class="fas fa-tag me-1"></i>@Model.Brand
+                @if (!string.IsNullOrWhiteSpace(Model.CompatiblePhone))
+                {
+                    <span class="ms-3"><i class="fas fa-mobile-screen-button me-1"></i>@Model.CompatiblePhone</span>
+                }
+            </div>
+
+            <div class="price-box">
+                <div>
+                    <span class="price-current">@mainPrice.ToString("N0") đ</span>
+                    @if (hasDiscount)
+                    {
+                        <span class="price-original">@Model.Price.ToString("N0") đ</span>
+                    }
+                </div>
+                @if (hasDiscount)
+                {
+                    <div class="discount-badge">
+                        Giảm @((int)Math.Round((1 - (Model.SalePrice!.Value / Model.Price)) * 100))%
+                    </div>
+                }
+            </div>
+
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <div class="spec-label">Loại phụ kiện</div>
+                    <div class="spec-value">@(Model.AccessoryType?.TypeName ?? "Chưa xác định")</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Tồn kho</div>
+                    <div class="spec-value">@(Model.Stock > 0 ? $"Còn {Model.Stock} sản phẩm" : "Hết hàng")</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Thương hiệu</div>
+                    <div class="spec-value">@Model.Brand</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Tương thích</div>
+                    <div class="spec-value">@(string.IsNullOrWhiteSpace(Model.CompatiblePhone) ? "Universal" : Model.CompatiblePhone)</div>
+                </div>
+            </div>
+
+            <div class="description-box">
+                <h5 class="fw-bold mb-3">Mô tả sản phẩm</h5>
+                <p class="mb-0">@(string.IsNullOrWhiteSpace(Model.Description) ? "Chưa có mô tả chi tiết cho phụ kiện này." : Model.Description)</p>
+            </div>
+
+            <div class="action-row">
+                <a asp-controller="Cart" asp-action="AddAccessory" asp-route-accessoryId="@Model.AccessoryId" class="btn-primary-custom">
+                    <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
+                </a>
+                <a asp-controller="Accessory" asp-action="Index" class="btn-secondary-custom">
+                    <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="section-title-row">
+            <h2>Sản phẩm tương thích</h2>
+        </div>
+        @if (compatibleProducts.Count > 0)
+        {
+            <div class="related-grid">
+                @foreach (var product in compatibleProducts.Where(p => p != null).Take(6)!)
+                {
+                    <a class="related-card" asp-controller="Home" asp-action="Details" asp-route-id="@product!.ProductId">
+                        <div class="related-image">
+                            @if (!string.IsNullOrWhiteSpace(product.ImagePath))
+                            {
+                                <img src="@product.ImagePath" alt="@product.ProductName" />
+                            }
+                            else
+                            {
+                                <i class="fas fa-image" style="font-size: 36px; color: #cfcfcf;"></i>
+                            }
+                        </div>
+                        <div class="related-name">@product.ProductName</div>
+                        <div class="related-meta">@product.Brand - @product.Category</div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-related">Chưa có sản phẩm tương thích được liên kết.</div>
+        }
+    </section>
+
+    <section>
+        <div class="section-title-row mt-3">
+            <h2>Phụ kiện cùng loại</h2>
+        </div>
+        @if (relatedAccessories.Count > 0)
+        {
+            <div class="related-grid">
+                @foreach (var accessory in relatedAccessories)
+                {
+                    <a class="related-card" asp-controller="Accessory" asp-action="Details" asp-route-id="@accessory.AccessoryId">
+                        <div class="related-image">
+                            @if (!string.IsNullOrWhiteSpace(accessory.ImagePath))
+                            {
+                                <img src="@accessory.ImagePath" alt="@accessory.AccessoryName" />
+                            }
+                            else
+                            {
+                                <i class="fas fa-image" style="font-size: 36px; color: #cfcfcf;"></i>
+                            }
+                        </div>
+                        <div class="related-name">@accessory.AccessoryName</div>
+                        <div class="related-meta">
+                            @accessory.Brand
+                            @if (accessory.SalePrice.HasValue && accessory.SalePrice > 0)
+                            {
+                                <span class="ms-2 text-danger">@accessory.SalePrice.Value.ToString("N0") đ</span>
+                            }
+                            else
+                            {
+                                <span class="ms-2">@accessory.Price.ToString("N0") đ</span>
+                            }
+                        </div>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-related">Chưa có phụ kiện cùng loại.</div>
+        }
+    </section>
+</div>

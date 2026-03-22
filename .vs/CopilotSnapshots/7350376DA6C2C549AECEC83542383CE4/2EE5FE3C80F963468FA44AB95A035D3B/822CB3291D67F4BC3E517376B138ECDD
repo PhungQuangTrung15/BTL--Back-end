@@ -1,0 +1,258 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class ProductController : Controller
+    {
+        private readonly DienthoaiContext _context;
+        private readonly IWebHostEnvironment _environment;
+
+        public ProductController(DienthoaiContext context, IWebHostEnvironment environment)
+        {
+            _context = context;
+            _environment = environment;
+        }
+
+        public IActionResult Index(string? search = null, string? category = null)
+        {
+            var query = _context.Products
+                .Include(x => x.ProductImages)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+                query = query.Where(p =>
+                    p.ProductName.Contains(search) ||
+                    p.Brand.Contains(search) ||
+                    p.Category.Contains(search) ||
+                    (p.Compatible != null && p.Compatible.Contains(search)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(category) && !category.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                var availableCategories = _context.Products
+                    .Select(p => p.Category)
+                    .Where(c => !string.IsNullOrWhiteSpace(c))
+                    .ToList();
+
+                var resolvedCategory = CategoryLabelHelper.ResolveStoredValue(category, availableCategories);
+                query = query.AsEnumerable()
+                    .Where(p => string.Equals(CategoryLabelHelper.Normalize(p.Category), CategoryLabelHelper.Normalize(resolvedCategory), StringComparison.OrdinalIgnoreCase))
+                    .AsQueryable();
+            }
+
+            ViewBag.TotalProducts = _context.Products.Count();
+            ViewBag.TotalBrands = _context.Products.Select(p => p.Brand).Distinct().Count();
+            ViewBag.TotalCategories = _context.Products.Select(p => p.Category).Distinct().Count();
+            ViewBag.SearchQuery = search;
+            ViewBag.CurrentCategory = category;
+            ViewBag.Categories = _context.Products
+                .Select(p => p.Category)
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .AsEnumerable()
+                .Select(CategoryLabelHelper.Normalize)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToList();
+
+            return View(query.OrderByDescending(x => x.ProductId).ToList());
+        }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Create(Product p)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(p);
+            }
+
+            _context.Products.Add(p);
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Đã thêm sản phẩm mới.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var p = _context.Products
+                .Include(x => x.ProductImages)
+                .FirstOrDefault(x => x.ProductId == id);
+            if (p == null)
+            {
+                return NotFound();
+            }
+            return View(p);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Product p, List<IFormFile>? images)
+        {
+            if (id != p.ProductId)
+            {
+                return BadRequest();
+            }
+
+            var existingProduct = _context.Products
+                .Include(x => x.ProductImages)
+                .FirstOrDefault(x => x.ProductId == id);
+            if (existingProduct == null)
+            {
+                return NotFound();
+            }
+
+            existingProduct.ProductName = p.ProductName;
+            existingProduct.Brand = p.Brand;
+            existingProduct.Category = p.Category;
+            existingProduct.Price = p.Price;
+            existingProduct.SalePrice = p.SalePrice;
+            existingProduct.Stock = p.Stock;
+            existingProduct.Compatible = p.Compatible;
+            existingProduct.ImagePath = p.ImagePath;
+
+            // Xử lý upload ảnh mới
+            if (images != null && images.Count > 0)
+            {
+                foreach (var file in images)
+                {
+                    if (file.Length > 0)
+                    {
+                        var fileName = Path.GetRandomFileName() + Path.GetExtension(file.FileName);
+                        var uploadPath = Path.Combine(_environment.WebRootPath, "images", "products");
+
+                        if (!Directory.Exists(uploadPath))
+                            Directory.CreateDirectory(uploadPath);
+
+                        var filePath = Path.Combine(uploadPath, fileName);
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await file.CopyToAsync(stream);
+                        }
+
+                        var productImage = new ProductImage
+                        {
+                            ProductId = existingProduct.ProductId,
+                            ImagePath = $"/images/products/{fileName}",
+                            IsMain = false,
+                            DisplayOrder = (existingProduct.ProductImages?.Count ?? 0) + 1
+                        };
+
+                        existingProduct.ProductImages.Add(productImage);
+
+                        if (string.IsNullOrWhiteSpace(existingProduct.ImagePath))
+                        {
+                            existingProduct.ImagePath = productImage.ImagePath;
+                        }
+                    }
+                }
+            }
+
+            _context.Products.Update(existingProduct);
+            _context.SaveChanges();
+
+            TempData["SuccessMessage"] = "Đã cập nhật sản phẩm.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public IActionResult DeleteImage(int productId, int imageId)
+        {
+            var product = _context.Products
+                .Include(x => x.ProductImages)
+                .FirstOrDefault(x => x.ProductId == productId);
+
+            var image = _context.ProductImages.Find(imageId);
+            if (image != null && image.ProductId == productId)
+            {
+                // Xóa file vật lý
+                var filePath = Path.Combine(_environment.WebRootPath, image.ImagePath.TrimStart('/'));
+                if (System.IO.File.Exists(filePath))
+                {
+                    System.IO.File.Delete(filePath);
+                }
+
+                _context.ProductImages.Remove(image);
+
+                if (product != null && string.Equals(product.ImagePath, image.ImagePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    var replacement = product.ProductImages
+                        .Where(x => x.ProductImageId != imageId)
+                        .OrderByDescending(x => x.IsMain)
+                        .ThenBy(x => x.DisplayOrder)
+                        .FirstOrDefault();
+
+                    product.ImagePath = replacement?.ImagePath;
+                    if (replacement != null)
+                    {
+                        replacement.IsMain = true;
+                    }
+                }
+
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Edit", new { id = productId });
+        }
+
+        [HttpPost]
+        public IActionResult SetMainImage(int productId, int imageId)
+        {
+            var product = _context.Products
+                .Include(x => x.ProductImages)
+                .FirstOrDefault(x => x.ProductId == productId);
+
+            if (product != null)
+            {
+                // Bỏ chọn ảnh chính hiện tại
+                var currentMain = product.ProductImages.FirstOrDefault(x => x.IsMain);
+                if (currentMain != null)
+                    currentMain.IsMain = false;
+
+                // Đặt ảnh chính mới
+                var newMain = product.ProductImages.FirstOrDefault(x => x.ProductImageId == imageId);
+                if (newMain != null)
+                {
+                    newMain.IsMain = true;
+                    product.ImagePath = newMain.ImagePath;
+                }
+
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Edit", new { id = productId });
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var p = _context.Products
+                .Include(x => x.ProductImages)
+                .FirstOrDefault(x => x.ProductId == id);
+            if (p != null)
+            {
+                // Xóa tất cả ảnh sản phẩm
+                foreach (var image in p.ProductImages)
+                {
+                    var filePath = Path.Combine(_environment.WebRootPath, image.ImagePath.TrimStart('/'));
+                    if (System.IO.File.Exists(filePath))
+                    {
+                        System.IO.File.Delete(filePath);
+                    }
+                }
+
+                _context.Products.Remove(p);
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Đã xóa sản phẩm.";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

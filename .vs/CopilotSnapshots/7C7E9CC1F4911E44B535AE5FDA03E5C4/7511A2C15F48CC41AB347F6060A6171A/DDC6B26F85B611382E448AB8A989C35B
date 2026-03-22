@@ -1,0 +1,281 @@
+﻿@using WebDienThoai.Models
+@model List<Accessory>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 4px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--acc) 0%, #8b85ff 100%);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 18px rgba(108,99,255,0.35);
+    }
+
+    .panel {
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel table tbody tr { position: relative; z-index: 1; }
+    .panel table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    .panel-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #1c1c2e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 10px;
+        padding: 8px 14px;
+        flex: 1;
+        max-width: 320px;
+    }
+
+    .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #e4e4f0;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    .search-box input::placeholder { color: #5a5a72; }
+
+    .chip-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-left: auto;
+    }
+
+    .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #a89dff;
+        background: rgba(108,99,255,0.12);
+        border: 1px solid rgba(108,99,255,0.18);
+        text-decoration: none;
+    }
+
+    .chip.active {
+        background: rgba(79,172,254,0.18);
+        color: #4facfe;
+        border-color: rgba(79,172,254,0.28);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px 22px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        font-size: 13px;
+    }
+
+    th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #5a5a72;
+        border-bottom-color: rgba(255,255,255,0.07);
+    }
+
+    td { color: #e4e4f0; }
+
+    .name { font-weight: 700; color: #fff; cursor: pointer; text-decoration: none !important; padding: 4px 0; display: inline-block; }
+    .name:hover { color: #4facfe; text-decoration: underline !important; }
+    .type-badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: rgba(79,172,254,0.12); color: #4facfe; font-size: 12px; }
+    .type-badge:hover { background: rgba(79,172,254,0.2); color: #6eb5ff; }
+    .price { font-family: 'Syne', sans-serif; font-weight: 700; color: #43e8a0; }
+    .stock-low { color: #fbc405; }
+    .stock-out { color: #ff6584; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer !important;
+        position: relative;
+        z-index: 100 !important;
+        pointer-events: auto !important;
+        transition: all 0.2s ease;
+    }
+
+    .btn-edit { background: rgba(79,172,254,0.1); color: #4facfe; border-color: rgba(79,172,254,0.2); }
+    .btn-edit:hover { background: rgba(79,172,254,0.25) !important; border-color: rgba(79,172,254,0.4) !important; transform: translateY(-2px); box-shadow: 0 2px 8px rgba(79,172,254,0.2); }
+
+    .btn-delete { background: rgba(255,101,132,0.1); color: #ff6584; border-color: rgba(255,101,132,0.2); }
+    .btn-delete:hover { background: rgba(255,101,132,0.25) !important; border-color: rgba(255,101,132,0.4) !important; transform: translateY(-2px); box-shadow: 0 2px 8px rgba(255,101,132,0.2); }
+
+    td { position: relative; pointer-events: auto; }
+    .actions { position: relative; z-index: 100; pointer-events: auto !important; }
+    .actions a { pointer-events: auto !important; }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5a5a72;
+    }
+
+    .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        flex-wrap: wrap;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header,
+        .panel-toolbar { flex-direction: column; align-items: stretch; }
+        .chip-row { margin-left: 0; }
+        .actions { flex-direction: column; }
+        table { display: block; overflow-x: auto; }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-title">Phụ kiện</div>
+        <div class="page-subtitle">Quản lý phụ kiện và nhóm phụ kiện</div>
+    </div>
+    <a asp-area="Admin" asp-controller="Accessory" asp-action="Create" class="btn-add">
+        <i class="fas fa-plus"></i> Thêm phụ kiện
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" style="margin-bottom:18px;">
+        <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" style="margin-bottom:18px;">
+        <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="panel">
+    <div class="panel-toolbar">
+        <form class="search-box" method="get" asp-area="Admin" asp-controller="Accessory" asp-action="Index">
+            <i class="fas fa-search" style="color:#5a5a72"></i>
+            <input type="text" name="search" value="@(ViewBag.SearchQuery as string ?? string.Empty)" placeholder="Tìm kiếm phụ kiện..." />
+        </form>
+
+        <div class="toolbar-actions">
+            <a class="chip @(ViewBag.CurrentTypeId == null ? "active" : "")" asp-area="Admin" asp-controller="Accessory" asp-action="Index">Tất cả</a>
+            @foreach (var type in (ViewBag.AccessoryTypes as List<AccessoryType> ?? new List<AccessoryType>()).Take(8))
+            {
+                <a class="chip @(ViewBag.CurrentTypeId is int currentTypeId && currentTypeId == type.AccessoryTypeId ? "active" : "")"
+                   asp-area="Admin" asp-controller="Accessory" asp-action="Index" asp-route-typeId="@type.AccessoryTypeId">
+                    @type.TypeName
+                </a>
+            }
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên phụ kiện</th>
+                <th>Loại</th>
+                <th>Thương hiệu</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var accessory in Model)
+                {
+                    <tr>
+                        <td><a asp-area="Admin" asp-controller="Accessory" asp-action="Edit" asp-route-id="@accessory.AccessoryId" class="name text-decoration-none">@accessory.AccessoryName</a></td>
+                        <td><a asp-area="Admin" asp-controller="Accessory" asp-action="Index" asp-route-typeId="@accessory.AccessoryType?.AccessoryTypeId" class="type-badge text-decoration-none" style="cursor:pointer;">@(accessory.AccessoryType?.TypeName ?? "Chưa phân loại")</a></td>
+                        <td>@accessory.Brand</td>
+                        <td><span class="price">@String.Format("{0:N0}", accessory.SalePrice ?? accessory.Price) ₫</span></td>
+                        <td>
+                            <span class="@(accessory.Stock <= 0 ? "stock-out" : accessory.Stock < 20 ? "stock-low" : "")">
+                                @accessory.Stock
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a asp-area="Admin" asp-controller="Accessory" asp-action="Edit" asp-route-id="@accessory.AccessoryId" class="btn-action btn-edit"><i class="fas fa-pen"></i> Sửa</a>
+                                <a asp-area="Admin" asp-controller="Accessory" asp-action="Delete" asp-route-id="@accessory.AccessoryId" class="btn-action btn-delete" onclick="return confirm('Xóa phụ kiện này?')"><i class="fas fa-trash"></i> Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <i class="fas fa-box-open" style="font-size:40px;opacity:.4"></i>
+                            <p class="mb-0 mt-2">Chưa có phụ kiện nào</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

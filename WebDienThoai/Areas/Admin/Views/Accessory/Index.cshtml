@@ -1,0 +1,190 @@
+﻿@model WebDienThoai.Models.ViewModels.AdminAccessoryIndexViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 4px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--acc) 0%, #8b85ff 100%);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 18px rgba(108,99,255,0.35);
+        transition: all 0.2s ease;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(108,99,255,0.5);
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .panel {
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #1c1c2e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 10px;
+        padding: 8px 14px;
+        flex: 1;
+        max-width: 320px;
+    }
+
+    .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #e4e4f0;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    .search-box input::placeholder { color: #5a5a72; }
+
+    .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        flex-wrap: wrap;
+    }
+
+    .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #a89dff;
+        background: rgba(108,99,255,0.12);
+        border: 1px solid rgba(108,99,255,0.18);
+        text-decoration: none;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .chip.active {
+        background: rgba(79,172,254,0.18);
+        color: #4facfe;
+        border-color: rgba(79,172,254,0.28);
+    }
+
+    .chip:hover {
+        background: rgba(108,99,255,0.18) !important;
+        border-color: rgba(108,99,255,0.28) !important;
+        color: #b8b0ff !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px 22px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        font-size: 13px;
+    }
+
+    th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #5a5a72;
+        border-bottom-color: rgba(255,255,255,0.07);
+    }
+
+    td { color: #e4e4f0; }
+
+    .name { font-weight: 700; color: #fff; text-decoration: none; }
+    .name:hover { color: #4facfe; text-decoration: underline; }
+
+    .type-badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: rgba(79,172,254,0.12); color: #4facfe; font-size: 12px; text-decoration: none; }
+    .type-badge:hover { background: rgba(79,172,254,0.2); color: #6eb5ff; }
+
+    .price { font-family: 'Syne', sans-serif; font-weight: 700; color: #43e8a0; }
+    .stock-low { color: #fbc405; }
+    .stock-out { color: #ff6584; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+    }
+
+    .btn-edit { background: rgba(79,172,254,0.1); color: #4facfe; border-color: rgba(79,172,254,0.2); }
+    .btn-edit:hover { background: rgba(79,172,254,0.25); border-color: rgba(79,172,254,0.4); transform: translateY(-2px); box-shadow: 0 2px 8px rgba(79,172,254,0.2); }
+
+    .btn-delete { background: rgba(255,101,132,0.1); color: #ff6584; border-color: rgba(255,101,132,0.2); }
+    .btn-delete:hover { background: rgba(255,101,132,0.25); border-color: rgba(255,101,132,0.4); transform: translateY(-2px); box-shadow: 0 2px 8px rgba(255,101,132,0.2); }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5a5a72;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header,
+        .panel-toolbar { flex-direction: column; align-items: stretch; }
+        .toolbar-actions { margin-left: 0; }
+        .actions { flex-direction: column; }
+        table { display: block; overflow-x: auto; }
+    }
+</style>
+
+@Html.Raw(Model?.Markup ?? string.Empty)

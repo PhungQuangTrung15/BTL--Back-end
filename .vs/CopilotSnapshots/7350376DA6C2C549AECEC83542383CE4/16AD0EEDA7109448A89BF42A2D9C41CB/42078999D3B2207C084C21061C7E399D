@@ -1,0 +1,45 @@
+﻿namespace WebDienThoai.Models;
+
+public static class BrandLabelHelper
+{
+    public static string Normalize(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        return value.Trim();
+    }
+
+    public static string DisplayLabel(string? value) => Normalize(value);
+
+    public static string GetIconClass(string? value)
+    {
+        var brand = Normalize(value).ToLowerInvariant();
+
+        return brand switch
+        {
+            "apple" => "fas fa-apple-whole",
+            "samsung" => "fas fa-mobile-screen-button",
+            "sony" => "fas fa-headphones",
+            "dell" => "fas fa-laptop",
+            "logitech" => "fas fa-computer-mouse",
+            "xiaomi" => "fas fa-mobile-screen",
+            "oppo" => "fas fa-mobile-screen",
+            "vivo" => "fas fa-mobile-screen",
+            "realme" => "fas fa-mobile-screen",
+            "asus" => "fas fa-laptop",
+            "acer" => "fas fa-laptop",
+            "lenovo" => "fas fa-laptop",
+            "hp" => "fas fa-laptop",
+            "huawei" => "fas fa-mobile-screen",
+            "google" => "fas fa-google",
+            "microsoft" => "fas fa-windows",
+            "motorola" => "fas fa-mobile-screen",
+            "nokia" => "fas fa-mobile-screen",
+            "oneplus" => "fas fa-mobile-screen",
+            _ => "fas fa-building"
+        };
+    }
+}

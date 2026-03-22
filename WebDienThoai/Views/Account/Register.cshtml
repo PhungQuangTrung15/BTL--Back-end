@@ -1,0 +1,273 @@
+﻿@model WebDienThoai.Models.ViewModels.RegisterViewModel
+
+<style>
+    .register-page {
+        min-height: 100vh;
+        padding: 32px 20px 56px;
+        background:
+            radial-gradient(circle at top left, rgba(102, 126, 234, 0.12), transparent 30%),
+            radial-gradient(circle at bottom right, rgba(118, 75, 162, 0.14), transparent 28%),
+            linear-gradient(180deg, #f7f8fc 0%, #eef2f7 100%);
+    }
+
+    .register-wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 0;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(255,255,255,0.7);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+        overflow: hidden;
+        border-radius: 24px;
+        backdrop-filter: blur(8px);
+    }
+
+    .register-hero {
+        position: relative;
+        padding: 48px 42px;
+        color: #fff;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .register-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.16);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .register-hero h1 {
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 14px;
+    }
+
+    .register-hero p {
+        font-size: 15px;
+        line-height: 1.7;
+        opacity: 0.95;
+        max-width: 360px;
+        margin-bottom: 28px;
+    }
+
+    .benefits {
+        display: grid;
+        gap: 12px;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 14px;
+    }
+
+    .benefit-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    .register-form-panel {
+        padding: 44px 40px;
+        background: #fff;
+    }
+
+    .register-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .register-title h2 {
+        font-size: 30px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 8px;
+    }
+
+    .register-title p {
+        color: #86868b;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1px solid #e5e5ea;
+        border-radius: 12px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.2s;
+        background: #fff;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-register {
+        width: 100%;
+        border: none;
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 15px;
+        color: #fff;
+        cursor: pointer;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: all 0.2s;
+        margin-top: 10px;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(102, 126, 234, 0.28);
+    }
+
+    .register-footer {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+    }
+
+    .register-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .error-message {
+        margin-top: 16px;
+        background: rgba(255, 59, 48, 0.08);
+        border: 1px solid rgba(255, 59, 48, 0.2);
+        color: #d92d20;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 900px) {
+        .register-wrap {
+            grid-template-columns: 1fr;
+        }
+
+        .register-hero {
+            padding: 34px 28px;
+        }
+
+        .register-form-panel {
+            padding: 34px 28px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .register-page {
+            padding: 18px 12px 32px;
+        }
+
+        .register-hero h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="register-page">
+    <div class="register-wrap">
+        <div class="register-hero">
+            <div class="register-badge">
+                <i class="fas fa-user-plus"></i>
+                <span>Tạo tài khoản mới</span>
+            </div>
+            <h1>Đăng ký nhanh, mua sắm dễ dàng</h1>
+            <p>Trở thành thành viên để theo dõi đơn hàng, lưu sản phẩm yêu thích và nhận ưu đãi dành riêng cho bạn.</p>
+
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div style="font-weight:700; margin-bottom:2px;">Tạo tài khoản trong vài giây</div>
+                        <div style="font-size:13px; opacity:0.9;">Chỉ cần tên đăng nhập, email và mật khẩu</div>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <div style="font-weight:700; margin-bottom:2px;">Thông tin an toàn</div>
+                        <div style="font-size:13px; opacity:0.9;">Đăng ký và quản lý tài khoản dễ dàng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="register-form-panel">
+            <div class="register-title">
+                <h2>Đăng ký</h2>
+                <p>Điền thông tin để tạo tài khoản mới</p>
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label class="form-label">Tên đăng nhập</label>
+                    <input name="UserName" class="form-control" placeholder="Nhập tên đăng nhập" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input name="Email" type="email" class="form-control" placeholder="Nhập email" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mật khẩu</label>
+                    <input name="Password" type="password" class="form-control" placeholder="Nhập mật khẩu" />
+                </div>
+
+                <button class="btn-register" type="submit">
+                    <i class="fas fa-user-plus"></i> Đăng ký
+                </button>
+
+            <div class="error-message"><i class="fas fa-exclamation-circle me-1"></i>@ViewBag.Error</div>
+
+                <div class="register-footer">
+                    Đã có tài khoản? <a href="/Account/Login">Đăng nhập ngay</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

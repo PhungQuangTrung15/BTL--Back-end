@@ -1,0 +1,64 @@
+﻿@using WebDienThoai.Models
+@model AccessoryType
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .form-shell {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 18px;
+        padding: 24px;
+    }
+    .form-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .form-sub { color: var(--mut); margin-bottom: 22px; font-size: 13px; }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .field label { font-size: 13px; color: var(--txt2); font-weight: 600; }
+    .field input, .field textarea {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.07);
+        background: #1c1c2e;
+        color: var(--txt);
+        padding: 12px 14px;
+        outline: none;
+        font-family: inherit;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .actions { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-primary, .btn-secondary {
+        padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; border: 0;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--acc) 0%, #8b85ff 100%); color: #fff; }
+    .btn-secondary { background: #1c1c2e; color: var(--txt); border: 1px solid rgba(255,255,255,0.07); }
+</style>
+
+<div class="form-shell">
+    <div class="form-title">Sửa loại phụ kiện</div>
+    <div class="form-sub">Cập nhật thông tin nhóm phụ kiện</div>
+
+    <form method="post" asp-area="Admin" asp-controller="AccessoryType" asp-action="Edit">
+        <input type="hidden" name="AccessoryTypeId" value="@Model.AccessoryTypeId" />
+        <div class="field">
+            <label>Tên loại</label>
+            <input name="TypeName" value="@Model.TypeName" required />
+        </div>
+        <div class="field">
+            <label>Icon Font Awesome</label>
+            <input name="Icon" value="@Model.Icon" placeholder="fas fa-plug" />
+        </div>
+        <div class="field">
+            <label>Mô tả</label>    
+            <textarea name="Description">@Model.Description</textarea>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Lưu thay đổi</button>
+            <a asp-area="Admin" asp-controller="AccessoryType" asp-action="Index" class="btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

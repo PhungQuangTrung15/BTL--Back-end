@@ -1,0 +1,57 @@
+﻿namespace WebDienThoai.Models;
+
+public static class CategoryLabelHelper
+{
+    public static string Normalize(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var text = value.Trim();
+
+        if (text.Contains("p đi?n tho?i", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Ốp điện thoại";
+        }
+
+        if (text.Contains("cáp s?c", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Cáp sạc";
+        }
+
+        if (text.Contains("ph? ki?n", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Phụ kiện";
+        }
+
+        return text;
+    }
+
+    public static string? ResolveStoredValue(string? requestedValue, IEnumerable<string> availableValues)
+    {
+        if (string.IsNullOrWhiteSpace(requestedValue))
+        {
+            return null;
+        }
+
+        var requestedDisplay = Normalize(requestedValue);
+
+        foreach (var value in availableValues)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                continue;
+            }
+
+            if (string.Equals(value.Trim(), requestedValue.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(Normalize(value), requestedDisplay, StringComparison.OrdinalIgnoreCase))
+            {
+                return value;
+            }
+        }
+
+        return requestedValue.Trim();
+    }
+}

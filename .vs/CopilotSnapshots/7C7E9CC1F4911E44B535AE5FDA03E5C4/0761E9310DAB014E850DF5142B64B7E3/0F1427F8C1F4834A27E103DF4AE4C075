@@ -1,0 +1,127 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class AccessoryController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(string? search = null, int? typeId = null)
+        {
+            var query = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+                query = query.Where(a =>
+                    a.AccessoryName.Contains(search) ||
+                    a.Brand.Contains(search) ||
+                    (a.CompatiblePhone != null && a.CompatiblePhone.Contains(search)));
+            }
+
+            if (typeId.HasValue)
+            {
+                query = query.Where(a => a.AccessoryTypeId == typeId.Value);
+            }
+
+            var accessories = query
+                .OrderByDescending(a => a.AccessoryId)
+                .ToList();
+
+            LoadAccessoryTypes();
+            ViewBag.SearchQuery = search;
+            ViewBag.CurrentTypeId = typeId;
+            return View(accessories);
+        }
+
+        public IActionResult Create()
+        {
+            LoadAccessoryTypes();
+            return View(new Accessory());
+        }
+
+        [HttpPost]
+        public IActionResult Create(Accessory accessory)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadAccessoryTypes();
+                return View(accessory);
+            }
+
+            accessory.CreatedDate = DateTime.Now;
+            _context.Accessories.Add(accessory);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var accessory = _context.Accessories.Find(id);
+            if (accessory == null)
+                return NotFound();
+
+            LoadAccessoryTypes();
+            return View(accessory);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, Accessory accessory)
+        {
+            if (id != accessory.AccessoryId)
+                return BadRequest();
+
+            if (!ModelState.IsValid)
+            {
+                LoadAccessoryTypes();
+                return View(accessory);
+            }
+
+            var existing = _context.Accessories.Find(id);
+            if (existing == null)
+                return NotFound();
+
+            existing.AccessoryTypeId = accessory.AccessoryTypeId;
+            existing.AccessoryName = accessory.AccessoryName;
+            existing.Brand = accessory.Brand;
+            existing.CompatiblePhone = accessory.CompatiblePhone;
+            existing.Price = accessory.Price;
+            existing.SalePrice = accessory.SalePrice;
+            existing.Stock = accessory.Stock;
+            existing.ImagePath = accessory.ImagePath;
+            existing.Description = accessory.Description;
+
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var accessory = _context.Accessories.Find(id);
+            if (accessory != null)
+            {
+                _context.Accessories.Remove(accessory);
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private void LoadAccessoryTypes()
+        {
+            ViewBag.AccessoryTypes = _context.AccessoryTypes
+                .OrderBy(t => t.TypeName)
+                .ToList();
+        }
+    }
+}

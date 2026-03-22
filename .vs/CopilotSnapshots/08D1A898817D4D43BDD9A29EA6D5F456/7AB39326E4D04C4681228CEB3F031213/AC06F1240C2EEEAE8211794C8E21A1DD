@@ -1,0 +1,34 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Data;
+using WebDienThoai.Models;
+
+namespace YourProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class OrderController : Controller
+    {
+        private readonly AppDbContext _context;
+
+        public OrderController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            return View(_context.Orders.ToList());
+        }
+
+        public IActionResult UpdateStatus(int id, string status)
+        {
+            var order = _context.Orders.Find(id);
+            if (order != null)
+            {
+                order.Status = status;
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+    }
+}

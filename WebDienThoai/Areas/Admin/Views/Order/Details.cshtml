@@ -1,0 +1,28 @@
+﻿@model WebDienThoai.Models.ViewModels.AdminOrderDetailsViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .detail-shell { display:grid; gap:18px; }
+    .head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+    .title { font-family:'Syne', sans-serif; font-size:24px; font-weight:800; color:var(--txt); margin:0; }
+    .subtitle { color:var(--mut); font-size:13px; margin-top:4px; }
+    .card { background:#13131e; border:1px solid rgba(255,255,255,0.07); border-radius:16px; overflow:hidden; }
+    .card-head { padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.07); font-weight:700; color:#fff; }
+    .card-body { padding:18px; }
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+    .field { background:#1c1c2e; border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:14px; }
+    .label { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--mut); font-weight:700; margin-bottom:6px; }
+    .value { color:#fff; font-weight:700; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.04); font-size:13px; text-align:left; }
+    th { color:#5a5a72; font-size:11px; text-transform:uppercase; letter-spacing:.1em; border-bottom-color:rgba(255,255,255,0.07); }
+    td { color:#e4e4f0; }
+    .btn-back { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; background:#1c1c2e; border:1px solid rgba(255,255,255,0.07); color:var(--txt); text-decoration:none; font-weight:600; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:rgba(67,232,160,0.12); color:#43e8a0; font-weight:700; font-size:12px; }
+    @@media (max-width:768px){ .grid{grid-template-columns:1fr;} .head{flex-direction:column; align-items:stretch;} table{display:block; overflow-x:auto;} }
+</style>
+
+@Html.Raw(Model?.Markup ?? string.Empty)

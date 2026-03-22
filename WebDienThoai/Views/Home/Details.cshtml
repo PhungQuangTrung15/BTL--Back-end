@@ -1,0 +1,340 @@
+﻿@model WebDienThoai.Models.ViewModels.ProductDetailsViewModel
+
+<style>
+    .product-details {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        padding: 22px;
+    }
+
+    .breadcrumb-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: #7a7a7a;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .breadcrumb-nav a {
+        color: #3c8dbc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .product-showcase {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .product-gallery, .product-info, .description, .related-grid {
+        min-width: 0;
+    }
+
+    .product-gallery {
+        background: #f8f9fb;
+        border: 1px solid #e9edf3;
+        border-radius: 16px;
+        padding: 18px;
+    }
+
+    .main-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #edf1f6;
+    }
+
+    .main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        max-height: 460px;
+    }
+
+    .thumbnail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .thumbnail {
+        border: 2px solid transparent;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        cursor: pointer;
+        aspect-ratio: 1;
+        transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .thumbnail:hover { transform: translateY(-2px); }
+    .thumbnail.active {
+        border-color: #3c8dbc;
+        box-shadow: 0 6px 16px rgba(60,141,188,0.18);
+    }
+
+    .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-info {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 16px;
+        padding: 18px;
+    }
+
+    .product-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 10px;
+    }
+
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        color: #7a7a7a;
+    }
+
+    .stars { color: #f5a623; }
+    .rating-count { font-size: 13px; }
+
+    .product-price-section {
+        margin-bottom: 18px;
+        padding: 16px;
+        background: linear-gradient(180deg, #f8fbff 0%, #f4f8fc 100%);
+        border: 1px solid #e6eef7;
+        border-radius: 14px;
+    }
+
+    .discount-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #eaf7ef;
+        color: #00a65a;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .price-container {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .price-current {
+        font-size: 32px;
+        font-weight: 800;
+        color: #dd4b39;
+    }
+
+    .price-original {
+        font-size: 16px;
+        color: #9aa3af;
+        text-decoration: line-through;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .spec-item {
+        background: #f8f9fb;
+        border: 1px solid #e9edf3;
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
+
+    .spec-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #7a7a7a;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        margin-bottom: 6px;
+    }
+
+    .spec-value { font-size: 14px; font-weight: 700; color: #1d1d1f; }
+
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+    }
+
+    .qty-label { font-weight: 700; color: #1d1d1f; }
+    .qty-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #dfe4ea;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .qty-btn {
+        width: 42px;
+        height: 42px;
+        border: none;
+        background: #f4f6f9;
+        color: #1d1d1f;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .qty-input {
+        width: 64px;
+        height: 42px;
+        border: none;
+        text-align: center;
+        outline: none;
+        font-weight: 700;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-add-cart, .btn-wishlist {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 46px;
+        padding: 0 18px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .btn-add-cart {
+        background: linear-gradient(135deg, #3c8dbc 0%, #5a9fd4 100%);
+        color: #fff;
+    }
+
+    .btn-wishlist {
+        background: #fff;
+        border-color: #dfe4ea;
+        color: #dd4b39;
+    }
+
+    .btn-add-cart:hover, .btn-wishlist:hover { transform: translateY(-2px); }
+
+    .description {
+        margin-top: 22px;
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 16px;
+        padding: 18px;
+    }
+
+    .description h3, .section-title-row h2 {
+        font-size: 20px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 14px;
+    }
+
+    .description p {
+        color: #4f5965;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+
+    .section-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 22px 0 12px;
+    }
+
+    .section-title-row a {
+        color: #3c8dbc;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+    }
+
+    .related-card {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 14px;
+        text-decoration: none;
+        overflow: hidden;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .related-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+
+    .related-image {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fb;
+        border-bottom: 1px solid #edf1f6;
+        overflow: hidden;
+    }
+
+    .related-image img { width: 100%; height: 100%; object-fit: cover; }
+    .related-name { padding: 12px 12px 4px; color: #1d1d1f; font-weight: 700; }
+    .related-meta { padding: 0 12px 12px; color: #7a7a7a; font-size: 12px; }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5a5a72;
+    }
+
+    @@media (max-width: 992px) {
+        .product-showcase { grid-template-columns: 1fr; }
+    }
+
+    @@media (max-width: 768px) {
+        .product-details { padding: 16px; }
+        .specs-grid { grid-template-columns: 1fr; }
+        .product-title { font-size: 24px; }
+        .price-current { font-size: 28px; }
+        .main-image { min-height: 280px; }
+        .related-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+</style>
+
+@Html.Raw(Model?.Markup ?? string.Empty)

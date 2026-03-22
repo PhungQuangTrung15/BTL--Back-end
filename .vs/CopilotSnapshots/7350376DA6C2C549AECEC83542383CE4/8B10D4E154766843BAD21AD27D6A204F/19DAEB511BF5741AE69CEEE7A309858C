@@ -1,0 +1,14 @@
+﻿{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*",
+
+    "ConnectionStrings": {
+        "MyStoreCtx": "Server=PC-CANHNGUYEN\\SQLEXPRESS;Database=QuanLiBanPhuKien;Trusted_Connection=True;TrustServerCertificate=True;"
+
+    }
+}

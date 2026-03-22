@@ -1,0 +1,65 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Controllers
+{
+    public class AccessoryController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .ToList();
+            return View(accessories);
+        }
+
+        public IActionResult ByType(int typeId)
+        {
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .Where(a => a.AccessoryTypeId == typeId)
+                .ToList();
+
+            var type = _context.AccessoryTypes.Find(typeId);
+            ViewBag.TypeName = type?.TypeName ?? "Phụ kiện";
+            ViewBag.TypeIcon = type?.Icon;
+
+            return View("Index", accessories);
+        }
+
+        public IActionResult Details(int id)
+        {
+            var accessory = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .FirstOrDefault(a => a.AccessoryId == id);
+
+            if (accessory == null)
+                return NotFound();
+
+            return View(accessory);
+        }
+
+        public IActionResult ByProduct(int productId)
+        {
+            var accessories = _context.ProductAccessories
+                .Include(pa => pa.Accessory)
+                .ThenInclude(a => a.AccessoryType)
+                .Where(pa => pa.ProductId == productId)
+                .Select(pa => pa.Accessory)
+                .ToList();
+
+            var product = _context.Products.Find(productId);
+            ViewBag.ProductName = product?.ProductName;
+
+            return View("Index", accessories);
+        }
+    }
+}

@@ -1,0 +1,275 @@
+﻿@model WebDienThoai.Models.ViewModels.AdminHomeViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .dashboard-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #2d3436;
+        margin: 0;
+    }
+
+    .dashboard-subtitle {
+        color: #7a7a7a;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 4px;
+        color: #fff;
+        min-height: 126px;
+        box-shadow: 0 6px 18px rgba(0,0,0,.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 14px 16px;
+    }
+
+    .stat-card::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        top: 10px;
+        font-size: 64px;
+        opacity: .15;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .stat-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        padding-top: 10px;
+        opacity: .95;
+        border-top: 1px solid rgba(255,255,255,.2);
+    }
+
+    .blue { background: #f39c12; }
+    .green { background: #00a65a; }
+    .cyan { background: #00c0ef; }
+    .red { background: #dd4b39; }
+    .purple { background: #605ca8; }
+    .pink { background: #d81b60; }
+    .magenta { background: #f012be; }
+    .lime { background: #00e676; color: #fff; }
+
+    .section-row {
+        display: grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 16px;
+        margin-top: 18px;
+    }
+
+    .section-card {
+        background: #fff;
+        border: 1px solid #dfe4ea;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.04);
+        overflow: hidden;
+    }
+
+    .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e9ecef;
+        font-weight: 700;
+        color: #444;
+        background: #fafafa;
+    }
+
+    .section-body {
+        padding: 16px;
+    }
+
+    .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 4px;
+        background: #f4f6f9;
+        color: #2d3436;
+        text-decoration: none;
+        border: 1px solid #e5e5e5;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .quick-link:hover {
+        background: #e9eef5;
+    }
+
+    .mini-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .mini-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        background: #f9fafb;
+        border: 1px solid #edf0f3;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    .badge-soft {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #eaf3ff;
+        color: #3c8dbc;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 1200px) {
+        .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .section-row { grid-template-columns: 1fr; }
+    }
+
+    @@media (max-width: 640px) {
+        .dashboard-grid { grid-template-columns: 1fr; }
+        .dashboard-header { align-items: flex-start; flex-direction: column; }
+    }
+</style>
+
+<div class="dashboard-header">
+    <div>
+        <h1 class="dashboard-title">Tổng quan</h1>
+        <div class="dashboard-subtitle">Bảng điều khiển quản trị hệ thống</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <a class="stat-card blue text-decoration-none" asp-area="Admin" asp-controller="Product" asp-action="Index">
+        <div class="stat-number">@ViewBag.TotalProducts</div>
+        <div class="stat-label">Sản phẩm</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card green text-decoration-none" asp-area="Admin" asp-controller="AccessoryType" asp-action="Index">
+        <div class="stat-number">@ViewBag.TotalCategories</div>
+        <div class="stat-label">Danh mục sản phẩm</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card cyan text-decoration-none" asp-area="Admin" asp-controller="Accessory" asp-action="Index">
+        <div class="stat-number">@ViewBag.TotalAccessories</div>
+        <div class="stat-label">Phụ kiện</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card red text-decoration-none" asp-area="Admin" asp-controller="AccessoryType" asp-action="Index">
+        <div class="stat-number">@ViewBag.TotalAccessoryTypes</div>
+        <div class="stat-label">Loại phụ kiện</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card purple text-decoration-none" asp-area="Admin" asp-controller="User" asp-action="Index">
+        <div class="stat-number">@ViewBag.TotalMembers</div>
+        <div class="stat-label">Thành viên</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card pink text-decoration-none" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Pending">
+        <div class="stat-number">@ViewBag.PendingOrders</div>
+        <div class="stat-label">Đơn hàng chưa xử lý</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card magenta text-decoration-none" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Done">
+        <div class="stat-number">@ViewBag.CompletedOrders</div>
+        <div class="stat-label">Đơn hàng đã xử lý</div>
+        <div class="stat-footer">Chi tiết <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+
+    <a class="stat-card lime text-decoration-none" asp-area="Admin" asp-controller="Order" asp-action="Index">
+        <div class="stat-number">@String.Format("{0:N0}", ViewBag.TotalRevenue)</div>
+        <div class="stat-label">Doanh thu</div>
+        <div class="stat-footer">VNĐ <i class="fa-solid fa-circle-arrow-right ms-1"></i></div>
+    </a>
+</div>
+
+<div class="section-row">
+    <div class="section-card">
+        <div class="section-head">
+            <span>Thao tác nhanh</span>
+            <span class="badge-soft">Admin</span>
+        </div>
+        <div class="section-body">
+            <div class="quick-links">
+                <a class="quick-link" href="/Admin/Product/Create"><i class="fa-solid fa-plus"></i> Thêm sản phẩm</a>
+                <a class="quick-link" href="/Admin/Accessory/Create"><i class="fa-solid fa-plus"></i> Thêm phụ kiện</a>
+                <a class="quick-link" href="/Admin/AccessoryType/Create"><i class="fa-solid fa-plus"></i> Thêm loại phụ kiện</a>
+                <a class="quick-link" href="/Admin/Product"><i class="fa-solid fa-box"></i> Sản phẩm</a>
+                <a class="quick-link" href="/Admin/Accessory"><i class="fa-solid fa-plug"></i> Phụ kiện</a>
+                <a class="quick-link" href="/Admin/AccessoryType"><i class="fa-solid fa-tags"></i> Loại phụ kiện</a>
+                <a class="quick-link" href="/Admin/User"><i class="fa-solid fa-users"></i> Thành viên</a>
+                <a class="quick-link" href="/Admin/Order"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+                <a class="quick-link" href="/"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem website</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-head">
+            <span>Trạng thái nhanh</span>
+            <span class="badge-soft">Live</span>
+        </div>
+        <div class="section-body">
+            <div class="mini-list">
+                <div class="mini-item"><span>Sản phẩm</span><strong>@ViewBag.TotalProducts</strong></div>
+                <div class="mini-item"><span>Đơn chờ xử lý</span><strong>@ViewBag.PendingOrders</strong></div>
+                <div class="mini-item"><span>Đơn đã xử lý</span><strong>@ViewBag.CompletedOrders</strong></div>
+                <div class="mini-item"><span>Doanh thu</span><strong>@String.Format("{0:N0}", ViewBag.TotalRevenue) ₫</strong></div>
+            </div>
+        </div>
+    </div>
+</div>

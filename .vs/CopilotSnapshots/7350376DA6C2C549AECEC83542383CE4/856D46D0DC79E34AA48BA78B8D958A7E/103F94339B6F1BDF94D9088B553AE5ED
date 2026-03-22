@@ -1,0 +1,192 @@
+﻿@using WebDienThoai.Models
+@model List<Order>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        gap: 16px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 4px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .summary-card {
+        background: linear-gradient(180deg, #141420 0%, #11111b 100%);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        padding: 18px 20px;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .sc-label { color: var(--mut); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin-bottom: 8px; }
+    .sc-value { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--txt); }
+    .sc-note { color: var(--txt2); font-size: 13px; margin-top: 4px; }
+
+    .panel { background: #13131e; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: hidden; }
+    .panel-toolbar { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .search-box { display:flex; align-items:center; gap:9px; background:#1c1c2e; border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:8px 14px; flex:1; max-width:320px; }
+    .search-box input { background:none; border:none; outline:none; color:#e4e4f0; font-family:'DM Sans', sans-serif; font-size:13px; width:100%; }
+    .search-box input::placeholder { color:#5a5a72; }
+    .filter-tabs { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+    .ftab { padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; background:#1c1c2e; border:1px solid rgba(255,255,255,0.07); color:#9898b0; text-decoration:none; }
+    .ftab.active { background: rgba(108,99,255,0.15); border-color: rgba(108,99,255,0.3); color:#a89dff; }
+
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:14px 22px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.04); font-size:13px; }
+    th { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#5a5a72; border-bottom-color:rgba(255,255,255,0.07); }
+    td { color:#e4e4f0; }
+
+    .order-id { font-family:'Syne', sans-serif; font-size:13px; font-weight:700; color:#9898b0; }
+    .order-id span { color:#e4e4f0; }
+    .amount { font-family:'Syne', sans-serif; font-weight:700; font-size:14px; color:#43e8a0; }
+    .address { color:#9898b0; font-size:13px; max-width:220px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:inline-block; }
+
+    .status-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:20px; font-size:12px; font-weight:700; }
+    .status-badge .dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+    .status-pending { background: rgba(251,196,5,0.12); color:#fbc405; border:1px solid rgba(251,196,5,0.2); }
+    .status-pending .dot { background:#fbc405; }
+    .status-done { background: rgba(67,232,160,0.12); color:#43e8a0; border:1px solid rgba(67,232,160,0.2); }
+    .status-done .dot { background:#43e8a0; }
+    .status-cancel { background: rgba(255,101,132,0.12); color:#ff6584; border:1px solid rgba(255,101,132,0.2); }
+    .status-cancel .dot { background:#ff6584; }
+
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn-action { display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer; }
+    .btn-done { background: rgba(67,232,160,0.1); color:#43e8a0; border-color: rgba(67,232,160,0.2); }
+    .btn-cancel { background: rgba(255,101,132,0.1); color:#ff6584; border-color: rgba(255,101,132,0.2); }
+    .btn-view { background: rgba(79,172,254,0.1); color:#4facfe; border-color: rgba(79,172,254,0.2); }
+
+    .empty-state { text-align:center; padding:60px 20px; color:#5a5a72; }
+
+    @@media (max-width: 768px) {
+        .page-header, .panel-toolbar { flex-direction: column; align-items: stretch; }
+        .summary-grid { grid-template-columns: 1fr; }
+        .filter-tabs { margin-left: 0; }
+        table { display:block; overflow-x:auto; }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-title">Đơn hàng</div>
+        <div class="page-subtitle">Theo dõi và cập nhật trạng thái đơn hàng</div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="summary-grid">
+    <a class="summary-card" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Pending">
+        <div class="sc-label">Chờ xử lý</div>
+        <div class="sc-value">@Model.Count(o => o.Status == "Pending")</div>
+        <div class="sc-note">Đơn hàng đang chờ</div>
+    </a>
+    <a class="summary-card" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Done">
+        <div class="sc-label">Hoàn thành</div>
+        <div class="sc-value">@Model.Count(o => o.Status == "Done")</div>
+        <div class="sc-note">Đơn hàng đã xử lý</div>
+    </a>
+    <a class="summary-card" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Cancelled">
+        <div class="sc-label">Đã hủy</div>
+        <div class="sc-value">@Model.Count(o => o.Status == "Cancelled")</div>
+        <div class="sc-note">Đơn hàng bị hủy</div>
+    </a>
+</div>
+
+<div class="panel">
+    <div class="panel-toolbar">
+        <form class="search-box" method="get" asp-area="Admin" asp-controller="Order" asp-action="Index">
+            <i class="fas fa-search" style="color:#5a5a72"></i>
+            <input type="text" name="search" value="@(ViewBag.SearchQuery as string ?? string.Empty)" placeholder="Tìm theo ID hoặc địa chỉ..." />
+        </form>
+        <div class="filter-tabs">
+            <a class="ftab @(ViewBag.CurrentStatus as string == "All" ? "active" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="All">Tất cả</a>
+            <a class="ftab @(ViewBag.CurrentStatus as string == "Pending" ? "active" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Pending">Chờ xử lý</a>
+            <a class="ftab @(ViewBag.CurrentStatus as string == "Done" ? "active" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Done">Hoàn thành</a>
+            <a class="ftab @(ViewBag.CurrentStatus as string == "Cancelled" ? "active" : "")" asp-area="Admin" asp-controller="Order" asp-action="Index" asp-route-status="Cancelled">Đã hủy</a>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Địa chỉ giao hàng</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var o in Model)
+                {
+                    var sc = o.Status == "Pending" ? "status-pending" : o.Status == "Done" ? "status-done" : "status-cancel";
+                    var sl = o.Status == "Pending" ? "Chờ xử lý" : o.Status == "Done" ? "Hoàn thành" : o.Status == "Cancelled" ? "Đã hủy" : o.Status;
+                    <tr>
+                        <td><span class="order-id">#<span>@o.OrderId</span></span></td>
+                        <td><span class="amount">@String.Format("{0:N0}", o.TotalAmount) ₫</span></td>
+                        <td><span class="status-badge @sc"><span class="dot"></span>@sl</span></td>
+                        <td><span class="address" title="@o.ShippingAddress">@o.ShippingAddress</span></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn-action btn-view" asp-area="Admin" asp-controller="Order" asp-action="Details" asp-route-id="@o.OrderId">Xem</a>
+                                <form asp-area="Admin" asp-controller="Order" asp-action="UpdateStatus" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@o.OrderId" />
+                                    <input type="hidden" name="status" value="Done" />
+                                    <button type="submit" class="btn-action btn-done"><i class="fas fa-check"></i> Hoàn thành</button>
+                                </form>
+                                <form asp-area="Admin" asp-controller="Order" asp-action="UpdateStatus" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="@o.OrderId" />
+                                    <input type="hidden" name="status" value="Cancelled" />
+                                    <button type="submit" class="btn-action btn-cancel" onclick="return confirm('Hủy đơn hàng này?')"><i class="fas fa-times"></i> Hủy</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <i class="fas fa-box-open" style="font-size:40px;opacity:.4"></i>
+                            <p class="mb-0 mt-2">Chưa có đơn hàng nào</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

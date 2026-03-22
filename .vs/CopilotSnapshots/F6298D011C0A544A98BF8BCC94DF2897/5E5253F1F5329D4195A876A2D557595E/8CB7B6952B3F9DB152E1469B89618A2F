@@ -1,0 +1,25 @@
+﻿-- Create ProductImage table
+CREATE TABLE ProductImage (
+    ProductImageId INT IDENTITY(1,1) PRIMARY KEY,
+    ProductId INT NOT NULL,
+    ImagePath NVARCHAR(255) NOT NULL,
+    IsMain BIT NOT NULL DEFAULT 0,
+    DisplayOrder INT NOT NULL DEFAULT 0,
+    CONSTRAINT FK__ProductImage__ProductId FOREIGN KEY (ProductId) REFERENCES Products(ProductId) ON DELETE CASCADE
+);
+GO
+
+-- Create index for faster queries
+CREATE INDEX IX_ProductImage_ProductId ON ProductImage(ProductId);
+CREATE INDEX IX_ProductImage_IsMain ON ProductImage(IsMain);
+GO
+
+-- Insert existing product images from Products table
+INSERT INTO ProductImage (ProductId, ImagePath, IsMain, DisplayOrder)
+SELECT ProductId, ImagePath, 1, 0
+FROM Products
+WHERE ImagePath IS NOT NULL;
+GO
+
+-- Update Products table ImagePath if needed (keep the main image path)
+-- No need to change - ImagePath will be used as fallback for main image

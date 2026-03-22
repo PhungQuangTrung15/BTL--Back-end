@@ -1,0 +1,328 @@
+﻿@using WebDienThoai.Models
+@model List<Product>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        gap: 16px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 4px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--acc) 0%, #8b85ff 100%);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 18px rgba(108,99,255,0.35);
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .summary-card {
+        background: linear-gradient(180deg, #141420 0%, #11111b 100%);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform .15s ease;
+    }
+
+    .summary-card:hover { transform: translateY(-2px); }
+
+    .sc-label {
+        color: var(--mut);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .sc-value {
+        font-family: 'Syne', sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .sc-note { color: var(--txt2); font-size: 13px; margin-top: 4px; }
+
+    .panel {
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #1c1c2e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 10px;
+        padding: 8px 14px;
+        flex: 1;
+        max-width: 320px;
+    }
+
+    .search-box input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #e4e4f0;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    .search-box input::placeholder { color: #5a5a72; }
+
+    .chip-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-left: auto;
+    }
+
+    .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #a89dff;
+        background: rgba(108,99,255,0.12);
+        border: 1px solid rgba(108,99,255,0.18);
+        text-decoration: none;
+    }
+
+    .chip.active {
+        background: rgba(79,172,254,0.18);
+        color: #4facfe;
+        border-color: rgba(79,172,254,0.28);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px 22px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        font-size: 13px;
+    }
+
+    th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #5a5a72;
+        border-bottom-color: rgba(255,255,255,0.07);
+    }
+
+    td { color: #e4e4f0; }
+
+    .product-name { font-weight: 700; color: #fff; }
+    .brand-badge, .category-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .brand-badge { background: rgba(108,99,255,0.12); color: #a89dff; }
+    .category-badge { background: rgba(79,172,254,0.12); color: #4facfe; }
+
+    .price {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: #43e8a0;
+    }
+
+    .stock {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .stock-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .stock-dot.ok  { background: #43e8a0; box-shadow: 0 0 6px rgba(67,232,160,0.5); }
+    .stock-dot.low { background: #fbc405; box-shadow: 0 0 6px rgba(251,196,5,0.5); }
+    .stock-dot.out { background: #ff6584; box-shadow: 0 0 6px rgba(255,101,132,0.5); }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+    }
+    .btn-edit { background: rgba(79,172,254,0.1); color: #4facfe; border-color: rgba(79,172,254,0.2); }
+    .btn-delete { background: rgba(255,101,132,0.1); color: #ff6584; border-color: rgba(255,101,132,0.2); }
+
+    .empty-state { text-align: center; padding: 50px 20px; color: #5a5a72; }
+
+    @@media (max-width: 768px) {
+        .page-header, .panel-toolbar { flex-direction: column; align-items: stretch; }
+        .summary-grid { grid-template-columns: 1fr; }
+        .chip-row { margin-left: 0; }
+        .actions { flex-direction: column; }
+        table { display: block; overflow-x: auto; }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-title">Tất cả sản phẩm</div>
+        <div class="page-subtitle">Quản lý toàn bộ sản phẩm trong hệ thống</div>
+    </div>
+    <a asp-area="Admin" asp-controller="Product" asp-action="Create" class="btn-add">
+        <i class="fas fa-plus"></i> Thêm sản phẩm
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="summary-grid">
+    <a class="summary-card" asp-area="Admin" asp-controller="Product" asp-action="Index">
+        <div class="sc-label">Sản phẩm</div>
+        <div class="sc-value">@ViewBag.TotalProducts</div>
+        <div class="sc-note">Tổng số sản phẩm</div>
+    </a>
+    <a class="summary-card" asp-area="Admin" asp-controller="Accessory" asp-action="Index">
+        <div class="sc-label">Thương hiệu</div>
+        <div class="sc-value">@ViewBag.TotalBrands</div>
+        <div class="sc-note">Số thương hiệu đang dùng</div>
+    </a>
+    <a class="summary-card" asp-area="Admin" asp-controller="AccessoryType" asp-action="Index">
+        <div class="sc-label">Danh mục</div>
+        <div class="sc-value">@ViewBag.TotalCategories</div>
+        <div class="sc-note">Số danh mục sản phẩm</div>
+    </a>
+</div>
+
+<div class="panel">
+    <div class="panel-toolbar">
+        <form class="search-box" method="get" asp-area="Admin" asp-controller="Product" asp-action="Index">
+            <i class="fas fa-search" style="color:#5a5a72"></i>
+            <input type="text" name="search" value="@(ViewBag.SearchQuery as string ?? string.Empty)" placeholder="Tìm kiếm sản phẩm..." />
+        </form>
+
+        <div class="chip-row">
+            <a class="chip @(ViewBag.CurrentCategory == null ? "active" : "")" asp-area="Admin" asp-controller="Product" asp-action="Index">Tất cả</a>
+            @foreach (var category in (ViewBag.Categories as List<string> ?? new List<string>()).Take(8))
+            {
+                <a class="chip @(string.Equals(ViewBag.CurrentCategory as string, category, StringComparison.OrdinalIgnoreCase) ? "active" : "")" asp-area="Admin" asp-controller="Product" asp-action="Index" asp-route-category="@category">@category</a>
+            }
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Hãng</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@p.ProductId" class="product-name text-decoration-none">@p.ProductName</a>
+                            <div style="font-size:12px;color:#9898b0; margin-top:4px;">
+                                <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@p.ProductId" class="text-decoration-none" style="color:#4facfe;">Mở chi tiết</a>
+                            </div>
+                        </td>
+                        <td><span class="brand-badge">@p.Brand</span></td>
+                        <td><span class="category-badge">@p.Category</span></td>
+                        <td><span class="price">@String.Format("{0:N0}", p.SalePrice ?? p.Price) ₫</span></td>
+                        <td>
+                            <span class="stock">
+                                <span class="stock-dot @(p.Stock > 10 ? "ok" : p.Stock > 0 ? "low" : "out")"></span>
+                                @p.Stock
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@p.ProductId" class="btn-action btn-edit"><i class="fas fa-pen"></i> Sửa</a>
+                                <a asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@p.ProductId" class="btn-action btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')"><i class="fas fa-trash"></i> Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <i class="fas fa-box-open" style="font-size:40px;opacity:.4"></i>
+                            <p class="mb-0 mt-2">Chưa có sản phẩm nào</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

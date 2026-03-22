@@ -1,0 +1,33 @@
+﻿@model List<WebDienThoai.Models.Product>
+
+<h2 class="text-center mb-4">Sản phẩm nổi bật</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm h-100">
+
+                <img src="@item.ImagePath" class="card-img-top" style="height:200px; object-fit:cover;">
+
+                <div class="card-body">
+                    <h6 class="card-title">@item.ProductName</h6>
+
+                    <p class="text-danger fw-bold">
+                        @(item.SalePrice ?? item.Price) VNĐ
+                    </p>
+
+                    <a href="/Home/Details/@item.ProductId"
+                           class="btn btn-sm btn-outline-primary w-100 mb-2">
+                        Xem chi tiết
+                    </a>
+
+                    <a href="/Cart/Add?productId=@item.ProductId"
+                           class="btn btn-sm btn-success w-100">
+                        Thêm vào giỏ
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

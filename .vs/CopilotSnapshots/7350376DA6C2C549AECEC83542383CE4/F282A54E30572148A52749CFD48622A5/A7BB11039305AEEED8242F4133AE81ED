@@ -1,0 +1,19 @@
+﻿@model List<string>
+
+<ul class="dropdown-menu">
+    @if (Model != null && Model.Count > 0)
+    {
+        @foreach (var category in Model)
+        {
+            <li>
+                <a class="dropdown-item" asp-controller="Home" asp-action="Category" asp-route-name="@category">
+                    <i class="fas fa-tag me-2"></i>@category
+                </a>
+            </li>
+        }
+    }
+    else
+    {
+        <li><span class="dropdown-item-text">Không có danh mục</span></li>
+    }
+</ul>

@@ -1,0 +1,26 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Data;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class HomeController : Controller
+    {
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            ViewBag.TotalProducts = _context.Products.Count();
+            ViewBag.TotalOrders = _context.Orders.Count();
+            ViewBag.TotalRevenue = _context.Orders.Sum(o => o.TotalAmount);
+
+            return View();
+        }
+    }
+}

@@ -1,0 +1,462 @@
+﻿@model WebDienThoai.Models.Product
+
+<style>
+    .product-details {
+        max-width: 1200px;
+        margin: 40px auto;
+    }
+
+    .breadcrumb-nav {
+        font-size: 14px;
+        margin-bottom: 32px;
+    }
+
+    .breadcrumb-nav a {
+        color: #667eea;
+        text-decoration: none;
+        margin: 0 6px;
+    }
+
+    .product-showcase {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+    }
+
+    .product-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .main-image {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: linear-gradient(135deg, #f5f5f7 0%, #f0f0f0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-bottom: 12px;
+    }
+
+    .main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .thumbnail-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .thumbnail {
+        aspect-ratio: 1 / 1;
+        background: #f5f5f7;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    .thumbnail:hover,
+    .thumbnail.active {
+        border-color: #667eea;
+    }
+
+    .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-info {
+        padding: 0 20px;
+    }
+
+    .product-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1d1d1f;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .stars {
+        color: #ffc107;
+        font-size: 14px;
+    }
+
+    .rating-count {
+        color: #86868b;
+        font-size: 14px;
+    }
+
+    .product-price-section {
+        margin-bottom: 32px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid #e5e5ea;
+    }
+
+    .price-container {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .price-current {
+        font-size: 40px;
+        font-weight: 800;
+        color: #667eea;
+    }
+
+    .price-original {
+        font-size: 20px;
+        color: #86868b;
+        text-decoration: line-through;
+    }
+
+    .discount-badge {
+        display: inline-block;
+        background: rgba(255, 59, 48, 0.1);
+        color: #FF3B30;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .spec-item {
+        padding: 16px;
+        background: #f5f5f7;
+    }
+
+    .spec-label {
+        font-size: 13px;
+        color: #86868b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .spec-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1d1d1f;
+    }
+
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .qty-label {
+        font-weight: 500;
+        color: #1d1d1f;
+    }
+
+    .qty-control {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #f5f5f7;
+        border-radius: 10px;
+        padding: 8px 12px;
+    }
+
+    .qty-btn {
+        background: none;
+        border: none;
+        color: #667eea;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .qty-input {
+        width: 50px;
+        border: none;
+        background: none;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+        color: #1d1d1f;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-add-cart {
+        flex: 1;
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 16px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-add-cart:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-wishlist {
+        width: 50px;
+        height: 50px;
+        border: 1px solid #e5e5ea;
+        background: white;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 20px;
+        color: #86868b;
+        transition: all 0.2s;
+    }
+
+    .btn-wishlist:hover {
+        border-color: #FF3B30;
+        color: #FF3B30;
+    }
+
+    .description {
+        margin-top: 40px;
+        padding: 32px;
+        background: #f5f5f7;
+        border-radius: 16px;
+    }
+
+    .description h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1d1d1f;
+        margin-bottom: 16px;
+    }
+
+    .description p {
+        color: #86868b;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    @@media (max-width: 768px) {
+        .product-showcase {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .product-title {
+            font-size: 24px;
+        }
+
+        .price-current {
+            font-size: 28px;
+        }
+
+        .specs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn-wishlist {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="product-details">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-nav">
+        <a href="/"><i class="fas fa-home"></i> Trang chủ</a>
+        <span>/</span>
+        <span>@Model.Category</span>
+        <span>/</span>
+        <span class="fw-bold">@Model.ProductName</span>
+    </div>
+
+    <div class="product-showcase">
+        <!-- LEFT: IMAGES -->
+        <div class="product-gallery">
+            <div class="main-image">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="@Model.ProductName" id="mainImage" />
+                }
+                else
+                {
+                    <i class="fas fa-image" style="font-size: 64px; color: #ccc;"></i>
+                }
+            </div>
+            <div class="thumbnail-grid">
+                @for (int i = 0; i < 4; i++)
+                {
+                    <div class="thumbnail @(i == 0 ? "active" : "")">
+                        @if (!string.IsNullOrEmpty(Model.ImagePath))
+                        {
+                            <img src="@Model.ImagePath" alt="Thumbnail @i" />
+                        }
+                        else
+                        {
+                            <i class="fas fa-image" style="font-size: 24px; color: #ccc;"></i>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- RIGHT: INFO -->
+        <div class="product-info">
+            <h1 class="product-title">@Model.ProductName</h1>
+
+            <div class="product-rating">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="rating-count">(4.5) 328 đánh giá</span>
+            </div>
+
+            <div class="product-price-section">
+                @if (Model.SalePrice.HasValue && Model.SalePrice > 0)
+                {
+                    <div class="discount-badge">
+                        Giảm @((int)((1 - (Model.SalePrice.Value / Model.Price)) * 100))%
+                    </div>
+                }
+
+                <div class="price-container">
+                    <span class="price-current">
+                        @(Model.SalePrice.HasValue && Model.SalePrice > 0 ? Model.SalePrice.Value.ToString("N0") : Model.Price.ToString("N0")) ₫
+                    </span>
+                    @if (Model.SalePrice.HasValue && Model.SalePrice > 0)
+                    {
+                        <span class="price-original">@Model.Price.ToString("N0") ₫</span>
+                    }
+                </div>
+            </div>
+
+            <!-- SPECS -->
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-label"><i class="fas fa-building"></i> Hãng</div>
+                    <div class="spec-value">@Model.Brand</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label"><i class="fas fa-tag"></i> Loại</div>
+                    <div class="spec-value">@Model.Category</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label"><i class="fas fa-check-circle"></i> Tương thích</div>
+                    <div class="spec-value">@Model.Compatible</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label"><i class="fas fa-box"></i> Tình trạng</div>
+                    <div class="spec-value">Còn hàng</div>
+                </div>
+            </div>
+
+            <!-- QUANTITY -->
+            <div class="quantity-selector">
+                <span class="qty-label">Số lượng:</span>
+                <div class="qty-control">
+                    <button class="qty-btn" onclick="decreaseQty()">−</button>
+                    <input type="number" id="quantity" class="qty-input" value="1" min="1" />
+                    <button class="qty-btn" onclick="increaseQty()">+</button>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="action-buttons">
+                <a href="/Cart/Add?productId=@Model.ProductId" class="btn-add-cart">
+                    <i class="fas fa-shopping-bag"></i> Thêm vào giỏ
+                </a>
+                <button class="btn-wishlist" title="Thêm vào yêu thích">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="description">
+        <h3>Mô tả sản phẩm</h3>
+        <p>
+            @Model.ProductName là một chiếc điện thoại tuyệt vời từ @Model.Brand. 
+            Sản phẩm này thuộc danh mục @Model.Category và hoàn toàn tương thích với 
+            @Model.Compatible. Được thiết kế với công nghệ hiện đại nhất, mang đến 
+            trải nghiệm tuyệt vời cho người dùng.
+        </p>
+        <p>
+            ✓ Thiết kế tinh gọn và sang trọng<br />
+            ✓ Hiệu suất cao với bộ xử lý mạnh mẽ<br />
+            ✓ Camera chất lượng 48MP<br />
+            ✓ Pin tới 24 giờ sử dụng<br />
+            ✓ Bảo hành chính hãng 12 tháng<br />
+        </p>
+    </div>
+</div>
+
+<script>
+    function increaseQty() {
+        const input = document.getElementById('quantity');
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function decreaseQty() {
+        const input = document.getElementById('quantity');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+
+    // Thumbnail click
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Wishlist toggle
+    document.querySelector('.btn-wishlist').addEventListener('click', function() {
+        this.querySelector('i').classList.toggle('fas');
+        this.querySelector('i').classList.toggle('far');
+    });
+</script>

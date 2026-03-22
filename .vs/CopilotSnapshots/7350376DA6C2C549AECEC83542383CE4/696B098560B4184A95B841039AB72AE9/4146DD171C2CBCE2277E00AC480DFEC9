@@ -1,0 +1,19 @@
+﻿<h2 class="text-center mb-4">Đăng ký</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+
+        <form method="post" class="card p-4 shadow">
+
+            <input name="UserName" class="form-control mb-3" placeholder="Username" />
+            <input name="Email" class="form-control mb-3" placeholder="Email" />
+            <input name="Password" type="password" class="form-control mb-3" placeholder="Password" />
+
+            <button class="btn btn-success w-100">Đăng ký</button>
+
+            <p class="text-danger mt-2">@ViewBag.Error</p>
+
+        </form>
+
+    </div>
+</div>

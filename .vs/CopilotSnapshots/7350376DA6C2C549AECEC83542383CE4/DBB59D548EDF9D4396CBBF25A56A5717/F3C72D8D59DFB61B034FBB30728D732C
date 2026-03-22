@@ -1,0 +1,3 @@
+﻿@model WebDienThoai.Models.ViewModels.CartIndexViewModel
+
+@Html.Raw(Model?.Markup ?? string.Empty)

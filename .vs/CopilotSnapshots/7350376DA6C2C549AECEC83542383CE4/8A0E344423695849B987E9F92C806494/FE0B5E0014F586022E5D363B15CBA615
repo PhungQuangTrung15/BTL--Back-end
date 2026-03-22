@@ -1,0 +1,25 @@
+﻿@model List<WebDienThoai.Models.AccessoryType>
+
+<ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="/Accessory/Index"><i class="fas fa-list me-2"></i>Tất cả phụ kiện</a></li>
+    <li><hr class="dropdown-divider"></li>
+    @if (Model != null && Model.Count > 0)
+    {
+        @foreach (var type in Model)
+        {
+            <li>
+                <a class="dropdown-item" href="/Accessory/ByType/@type.AccessoryTypeId">
+                    @if (!string.IsNullOrEmpty(type.Icon))
+                    {
+                        <i class="@type.Icon me-2"></i>
+                    }
+                    @type.TypeName
+                </a>
+            </li>
+        }
+    }
+    else
+    {
+        <li><span class="dropdown-item-text">Không có phụ kiện</span></li>
+    }
+</ul>

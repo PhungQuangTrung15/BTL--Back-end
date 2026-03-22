@@ -1,0 +1,123 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public HomeController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(string? q)
+        {
+            IQueryable<Product> query = _context.Products
+                .Include(p => p.ProductImages);
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                q = q.Trim();
+                query = query.Where(p =>
+                    (p.ProductName != null && p.ProductName.Contains(q)) ||
+                    (p.Category != null && p.Category.Contains(q)) ||
+                    (p.Brand != null && p.Brand.Contains(q)));
+            }
+
+            var products = query.ToList();
+            LoadNavigationData();
+            ViewBag.SearchQuery = q;
+            ViewBag.ProductCount = products.Count;
+            return View(products);
+        }
+
+        public IActionResult Category(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return RedirectToAction("Index");
+
+            var availableCategories = _context.Products
+                .Select(p => p.Category)
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .ToList();
+
+            var resolvedCategory = CategoryLabelHelper.ResolveStoredValue(name, availableCategories);
+
+            var products = _context.Products
+                .Include(p => p.ProductImages)
+                .AsEnumerable()
+                .Where(p => string.Equals(CategoryLabelHelper.Normalize(p.Category), CategoryLabelHelper.Normalize(resolvedCategory), StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            LoadNavigationData();
+            ViewBag.CategoryName = CategoryLabelHelper.Normalize(name);
+            ViewBag.ProductCount = products.Count;
+
+            return View("Index", products);
+        }
+
+        public IActionResult Brand(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return RedirectToAction("Index");
+
+            var products = _context.Products
+                .Include(p => p.ProductImages)
+                .Where(p => p.Brand.ToLower() == name.ToLower())
+                .ToList();
+
+            LoadNavigationData();
+            ViewBag.BrandName = name;
+            ViewBag.ProductCount = products.Count;
+
+            return View("Index", products);
+        }
+
+        public IActionResult Details(int id)
+        {
+            var product = _context.Products
+                .Include(p => p.ProductImages)
+                .FirstOrDefault(p => p.ProductId == id);
+            if (product == null) return NotFound();
+
+            return View(product);
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+        private void LoadNavigationData()
+        {
+            var phoneBrands = new[] { "Apple", "Samsung", "Sony", "Xiaomi", "Oppo", "Vivo", "Realme", "Asus", "Huawei", "Motorola", "Nokia", "OnePlus", "Google" };
+
+            ViewBag.Categories = _context.Products
+                .Where(p => p.Category != null && p.Category != "")
+                .Select(p => p.Category)
+                .AsEnumerable()
+                .Select(CategoryLabelHelper.Normalize)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToList();
+
+            ViewBag.AccessoryTypes = _context.AccessoryTypes
+                .OrderBy(t => t.TypeName)
+                .ToList();
+
+            ViewBag.Brands = _context.Products
+                .Where(p => p.Brand != null && p.Brand != "")
+                .Select(p => p.Brand)
+                .ToList()
+                .Concat(phoneBrands)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(b => b)
+                .ToList();
+        }
+    }
+}

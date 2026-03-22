@@ -1,0 +1,12 @@
+﻿@model List<string>
+
+<ul class="dropdown-menu">
+    @foreach (var brand in Model)
+    {
+        <li>
+            <a class="dropdown-item" asp-controller="Home" asp-action="Brand" asp-route-name="@brand">
+                <i class="@BrandLabelHelper.GetIconClass(brand) me-2" style="color: #667eea;"></i>@BrandLabelHelper.DisplayLabel(brand)
+            </a>
+        </li>
+    }
+</ul>

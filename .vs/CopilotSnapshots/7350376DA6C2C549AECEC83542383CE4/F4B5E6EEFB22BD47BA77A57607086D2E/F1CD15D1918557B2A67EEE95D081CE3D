@@ -1,0 +1,141 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Controllers
+{
+    public class AccessoryController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .ToList();
+            return View(accessories);
+        }
+
+        public IActionResult ByType(int? id = null, int? typeId = null)
+        {
+            var effectiveTypeId = typeId ?? id;
+            if (!effectiveTypeId.HasValue)
+                return NotFound();
+
+            var type = _context.AccessoryTypes.Find(effectiveTypeId.Value);
+            if (type == null)
+                return NotFound();
+
+            var typeName = type.TypeName?.Trim() ?? string.Empty;
+            var includeKeywords = GetAccessoryKeywords(typeName).ToArray();
+            var excludeKeywords = GetAccessoryExclusions(typeName).ToArray();
+
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .ToList();
+
+            if (includeKeywords.Length > 0)
+            {
+                accessories = accessories
+                    .Where(a => MatchesAccessory(a, includeKeywords, excludeKeywords) || a.AccessoryTypeId == effectiveTypeId.Value)
+                    .ToList();
+            }
+
+            ViewBag.TypeName = type.TypeName;
+            ViewBag.TypeIcon = type.Icon;
+
+            return View("Index", accessories);
+        }
+
+        private static IEnumerable<string> GetAccessoryKeywords(string typeName)
+        {
+            var normalized = typeName.Trim().ToLowerInvariant();
+
+            return normalized switch
+            {
+                "camera" => new[] { "camera", "máy ảnh", "ống kính", "lens", "gimbal", "tripod", "webcam", "selfie stick", "action camera", "dji", "insta360", "flycam" },
+                "cáp sạc" => new[] { "cáp", "sạc", "lightning", "type c", "type-c", "usb c", "usb-c", "micro usb", "magsafe", "dây sạc" },
+                "đế sạc" => new[] { "đế sạc", "dock", "wireless charger", "sạc không dây", "charger pad", "charging pad" },
+                "giá đỡ" => new[] { "giá đỡ", "holder", "stand", "mount", "kẹp", "chân đế" },
+                "kính cường lực" => new[] { "kính cường lực", "tempered glass", "screen protector" },
+                "miếng dán màn hình" => new[] { "miếng dán", "film", "screen film", "protective film", "mica" },
+                "ốp điện thoại" => new[] { "ốp", "case", "cover", "bumper", "phone case", "magsafe case" },
+                "phụ kiện khác" => new[] { "phụ kiện", "accessory", "đồ công nghệ" },
+                "pin dự phòng" => new[] { "pin dự phòng", "power bank", "sạc dự phòng" },
+                "sạc nhanh" => new[] { "sạc nhanh", "fast charge", "quick charge", "pd", "qc", "gan" },
+                "tai nghe" => new[] { "tai nghe", "airpods", "headphone", "earbud", "buds", "earphone", "wireless earbuds" },
+                "túi/ba lô" => new[] { "túi", "ba lô", "balo", "backpack", "bag", "pouch" },
+                _ => Array.Empty<string>()
+            };
+        }
+
+        private static IEnumerable<string> GetAccessoryExclusions(string typeName)
+        {
+            var normalized = typeName.Trim().ToLowerInvariant();
+
+            return normalized switch
+            {
+                "camera" => new[] { "ốp", "case", "cover", "bumper", "cường lực", "miếng dán" },
+                "tai nghe" => new[] { "ốp", "case", "cover", "cường lực", "miếng dán" },
+                "cáp sạc" => new[] { "ốp điện thoại", "kính cường lực", "miếng dán" },
+                _ => Array.Empty<string>()
+            };
+        }
+
+        private static bool MatchesAccessory(Accessory accessory, IEnumerable<string> includeKeywords, IEnumerable<string> excludeKeywords)
+        {
+            var haystack = string.Join(" ", new[]
+            {
+                accessory.AccessoryName,
+                accessory.Description,
+                accessory.CompatiblePhone
+            }.Where(s => !string.IsNullOrWhiteSpace(s))).ToLowerInvariant();
+
+            if (excludeKeywords.Any(keyword => haystack.Contains(keyword.ToLowerInvariant(), StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            return includeKeywords.Any(keyword => haystack.Contains(keyword.ToLowerInvariant(), StringComparison.OrdinalIgnoreCase));
+        }
+
+        public IActionResult Details(int id)
+        {
+            var accessory = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .Include(a => a.ProductAccessories)
+                    .ThenInclude(pa => pa.Product)
+                .FirstOrDefault(a => a.AccessoryId == id);
+
+            if (accessory == null)
+                return NotFound();
+
+            ViewBag.RelatedAccessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .Where(a => a.AccessoryTypeId == accessory.AccessoryTypeId && a.AccessoryId != accessory.AccessoryId)
+                .OrderByDescending(a => a.Stock)
+                .Take(8)
+                .ToList();
+
+            return View(accessory);
+        }
+
+        public IActionResult ByProduct(int productId)
+        {
+            var accessories = _context.ProductAccessories
+                .Include(pa => pa.Accessory)
+                .ThenInclude(a => a.AccessoryType)
+                .Where(pa => pa.ProductId == productId)
+                .Select(pa => pa.Accessory)
+                .ToList();
+
+            var product = _context.Products.Find(productId);
+            ViewBag.ProductName = product?.ProductName;
+
+            return View("Index", accessories);
+        }
+    }
+}

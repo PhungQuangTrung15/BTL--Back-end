@@ -1,0 +1,1565 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\TrungNguyen\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\accessorytypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\accessorytypecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\accessorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\accessorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\accessorytype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\accessorytype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\accessory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\accessory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\dienthoaicontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\dienthoaicontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\categorylabelhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\categorylabelhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\controllers\\accessorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\controllers\\accessorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\cart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\cart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\accessory\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\accessory\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\accessory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\accessory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessory\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessory\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessory\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessory\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\errormarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\errormarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminorderdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminorderdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminhomeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminhomeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminuserindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminuserindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessorytype\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessorytype\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessorytype\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessorytype\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminformmarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminformmarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\accessorytype\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\accessorytype\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminaccessorytypeindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminaccessorytypeindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminproductindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminproductindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminorderindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminorderindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\adminaccessoryindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\adminaccessoryindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\productdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\productdetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\cartindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\cartindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\homedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\homedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\accessorydetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\accessorydetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\accessoryindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\accessoryindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\homeindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\homeindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\components\\accessorytypesmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\components\\accessorytypesmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\components\\categoriesmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\components\\categoriesmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\components\\brandmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\components\\brandmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\viewcomponents\\accessorytypesmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\viewcomponents\\accessorytypesmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\viewcomponents\\categoriesmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\viewcomponents\\categoriesmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\viewcomponents\\brandmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\viewcomponents\\brandmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\services\\navigationmenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\services\\navigationmenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\services\\inavigationmenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\services\\inavigationmenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\menumarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\menumarkupviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\viewmodels\\combinedmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\viewmodels\\combinedmenuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\components\\combinedmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\components\\combinedmenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\viewcomponents\\combinedmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\viewcomponents\\combinedmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\brandlabelhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\brandlabelhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\productimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\productimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\models\\productaccessory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\models\\productaccessory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ADMIN\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\721319145\\AddProductImageTable.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ADMIN\\Downloads\\BackEndTRung\\TrungNguyen\\AddProductImageTable.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\wwwroot\\css\\modern-ui.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\wwwroot\\css\\modern-ui.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|c:\\trungnguyen\\webdienthoai\\views\\brandmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6F55DEB-D2B4-3C1F-8037-108B9598B40F}|WebDienThoai\\WebDienThoai.csproj|solutionrelative:webdienthoai\\views\\brandmenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Accessory.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\Accessory.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\Accessory.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\Accessory.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\Accessory.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wB0AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:10:50.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "WebDienThoai\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAwwHoAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:24:09.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\CartItem.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\CartItem.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T07:08:37.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\UserController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAgwG4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T16:33:59.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AccessoryType.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\AccessoryType.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\AccessoryType.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\AccessoryType.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\AccessoryType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:10:44.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AccessoryTypeController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryTypeController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryTypeController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryTypeController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryTypeController.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAgwJQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T16:06:34.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAM4BAAAAAAAAAAAgwNoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:24:18.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAADwv0AAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-19T15:50:29.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Program.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Program.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Program.cs",
+              "RelativeToolTip": "WebDienThoai\\Program.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAACoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:21:24.431Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAACQAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T19:21:34.588Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccessoryController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\AccessoryController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T16:03:16.917Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-19T15:47:22.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\appsettings.json",
+              "RelativeDocumentMoniker": "WebDienThoai\\appsettings.json",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\appsettings.json",
+              "RelativeToolTip": "WebDienThoai\\appsettings.json",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-18T14:19:38.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\CartController.cs",
+              "RelativeToolTip": "WebDienThoai\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAANMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:24:06.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DienthoaiContext.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\DienthoaiContext.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\DienthoaiContext.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\DienthoaiContext.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\DienthoaiContext.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAmwCYAAACQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T18:52:56.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "WebDienThoai\\appsettings.Development.json",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\appsettings.Development.json",
+              "RelativeToolTip": "WebDienThoai\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-21T07:17:29.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CategoryLabelHelper.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\CategoryLabelHelper.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\CategoryLabelHelper.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\CategoryLabelHelper.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\CategoryLabelHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T18:40:08.544Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AccessoryController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\AccessoryController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Controllers\\AccessoryController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\AccessoryController.cs",
+              "RelativeToolTip": "WebDienThoai\\Controllers\\AccessoryController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:11:52.934Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Cart.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\Cart.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\Cart.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\Cart.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\Cart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T07:19:05.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "tvp23ikb.225.jpg - Bitmap [1280x1811, 24 bit, JPG]",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg",
+              "RelativeDocumentMoniker": "WebDienThoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg - Bitmap [1280x1811, 24 bit, JPG]",
+              "RelativeToolTip": "WebDienThoai\\wwwroot\\images\\accessories\\tvp23ikb.225.jpg - Bitmap [1280x1811, 24 bit, JPG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-03-21T07:31:42.425Z",
+              "EditorCaption": " - Bitmap [1280x1811, 24 bit, JPG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "1nmgdtbk.wsx.png - PNG [1110x954, 32 bit, PNG]",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png",
+              "RelativeDocumentMoniker": "WebDienThoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png - PNG [1110x954, 32 bit, PNG]",
+              "RelativeToolTip": "WebDienThoai\\wwwroot\\images\\products\\1nmgdtbk.wsx.png - PNG [1110x954, 32 bit, PNG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-03-21T07:31:48.84Z",
+              "EditorCaption": " - PNG [1110x954, 32 bit, PNG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "21rstmh5.skv.jpg - Bitmap [750x500, 24 bit, JPG]",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg",
+              "RelativeDocumentMoniker": "WebDienThoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg - Bitmap [750x500, 24 bit, JPG]",
+              "RelativeToolTip": "WebDienThoai\\wwwroot\\images\\products\\21rstmh5.skv.jpg - Bitmap [750x500, 24 bit, JPG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2026-03-21T07:31:52.614Z",
+              "EditorCaption": " - Bitmap [750x500, 24 bit, JPG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAANoAAAAAAAAAAAAiwPkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-18T14:39:35.397Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Order\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Order\\Checkout.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Order\\Checkout.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Order\\Checkout.cshtml",
+              "ViewState": "AgIAALoAAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-18T14:40:56.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "OrderItem.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\OrderItem.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\OrderItem.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\OrderItem.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\OrderItem.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T07:13:23.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Accessory\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Accessory\\Details.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Accessory\\Details.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Accessory\\Details.cshtml",
+              "ViewState": "AgIAABcBAAAAAAAAAAAAACYBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:59:40.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Accessory\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Accessory\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Accessory\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Accessory\\Index.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAASwHcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:12:11.993Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Home\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Home\\Details.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Home\\Details.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Home\\Details.cshtml",
+              "ViewState": "AgIAAEIBAAAAAAAAAAAAAFQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:02:05.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Edit.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Edit.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Edit.cshtml",
+              "ViewState": "AgIAABoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:03:57.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Create.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Create.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Create.cshtml",
+              "ViewState": "AgIAABoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:03:45.344Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Accessory\\Index.cshtml",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:03:33.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:03:00.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:33:33.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "BrandMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\BrandMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\BrandMenuViewComponent.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\BrandMenuViewComponent.cs",
+              "RelativeToolTip": "WebDienThoai\\Views\\BrandMenuViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T06:26:42.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAECAAAAAAAAAAAAAI0CAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:45:30.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAiwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T18:28:55.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T20:20:35.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAABoBAAAAAAAAAAAAAB8BAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-18T14:57:02.385Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T20:37:11.424Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAE8BAAAAAAAAAAAYwFABAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:03:00.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebDienThoai\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAADgv3sBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:23:50.821Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Order\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\Order\\Details.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\Order\\Details.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\Order\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:48:18.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAiwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:24:20.917Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:59:38.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "ErrorMarkupViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ErrorMarkupViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\ErrorMarkupViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ErrorMarkupViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\ErrorMarkupViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:07:36.838Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "AdminOrderDetailsViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminOrderDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminOrderDetailsViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminOrderDetailsViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminOrderDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:07:36.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "AdminHomeViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminHomeViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminHomeViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminHomeViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminHomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T21:07:36.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\User\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\User\\Edit.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\User\\Edit.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\User\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:34:00.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\User\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\User\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\User\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\User\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:34:00.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "AdminUserIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminUserIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminUserIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminUserIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminUserIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:57:55.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Edit.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Edit.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:06:35.221Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Create.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Create.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:06:35.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "AdminFormMarkupViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminFormMarkupViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminFormMarkupViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminFormMarkupViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminFormMarkupViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:57:33.266Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Index.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Index.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\AccessoryType\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:06:35.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "AdminAccessoryTypeIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminAccessoryTypeIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminAccessoryTypeIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminAccessoryTypeIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminAccessoryTypeIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:54:43.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "AdminProductIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminProductIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminProductIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminProductIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminProductIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:51:41.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "AdminOrderIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminOrderIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminOrderIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminOrderIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminOrderIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:51:41.729Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "AdminAccessoryIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminAccessoryIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AdminAccessoryIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AdminAccessoryIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AdminAccessoryIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:51:41.808Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ProductDetailsViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ProductDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\ProductDetailsViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ProductDetailsViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\ProductDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:47:11.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "CheckoutViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CheckoutViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\CheckoutViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CheckoutViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\CheckoutViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:46:12.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "CartIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CartIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\CartIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CartIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\CartIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:46:11.938Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "HomeDetailsViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\HomeDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\HomeDetailsViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\HomeDetailsViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\HomeDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:46:12.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "AccessoryDetailsViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AccessoryDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AccessoryDetailsViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AccessoryDetailsViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AccessoryDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:43:44.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "AccessoryIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AccessoryIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\AccessoryIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\AccessoryIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\AccessoryIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:43:43.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "HomeIndexViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\HomeIndexViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\HomeIndexViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\HomeIndexViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\HomeIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:41:22.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebDienThoai\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T14:24:03.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\AccessoryTypesMenu\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\Components\\AccessoryTypesMenu\\Default.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\AccessoryTypesMenu\\Default.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\Components\\AccessoryTypesMenu\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:12:28.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "ForgotPasswordViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ForgotPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\ForgotPasswordViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\ForgotPasswordViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\ForgotPasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:36:27.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:36:27.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:36:27.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\BrandMenu\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\Components\\BrandMenu\\Default.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\BrandMenu\\Default.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\Components\\BrandMenu\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:26:06.362Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "AccessoryTypesMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\AccessoryTypesMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\ViewComponents\\AccessoryTypesMenuViewComponent.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\AccessoryTypesMenuViewComponent.cs",
+              "RelativeToolTip": "WebDienThoai\\ViewComponents\\AccessoryTypesMenuViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:12:21.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "CategoriesMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\CategoriesMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\ViewComponents\\CategoriesMenuViewComponent.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\CategoriesMenuViewComponent.cs",
+              "RelativeToolTip": "WebDienThoai\\ViewComponents\\CategoriesMenuViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:07:33.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "BrandMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\BrandMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\ViewComponents\\BrandMenuViewComponent.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\BrandMenuViewComponent.cs",
+              "RelativeToolTip": "WebDienThoai\\ViewComponents\\BrandMenuViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:24:31.573Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\CategoriesMenu\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\Components\\CategoriesMenu\\Default.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\CategoriesMenu\\Default.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\Components\\CategoriesMenu\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:07:46.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "NavigationMenuService.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Services\\NavigationMenuService.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Services\\NavigationMenuService.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Services\\NavigationMenuService.cs",
+              "RelativeToolTip": "WebDienThoai\\Services\\NavigationMenuService.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAiwNYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:30:00.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "INavigationMenuService.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Services\\INavigationMenuService.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Services\\INavigationMenuService.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Services\\INavigationMenuService.cs",
+              "RelativeToolTip": "WebDienThoai\\Services\\INavigationMenuService.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAApwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:30:00.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "MenuMarkupViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\MenuMarkupViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\MenuMarkupViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\MenuMarkupViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\MenuMarkupViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:34:01.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "CombinedMenuViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CombinedMenuViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ViewModels\\CombinedMenuViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ViewModels\\CombinedMenuViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ViewModels\\CombinedMenuViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T20:30:00.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\CombinedMenu\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\Components\\CombinedMenu\\Default.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\Components\\CombinedMenu\\Default.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\Components\\CombinedMenu\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T15:19:22.809Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-03-20T20:31:56.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "CombinedMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\CombinedMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\ViewComponents\\CombinedMenuViewComponent.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\ViewComponents\\CombinedMenuViewComponent.cs",
+              "RelativeToolTip": "WebDienThoai\\ViewComponents\\CombinedMenuViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:19:13.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "BrandLabelHelper.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\BrandLabelHelper.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\BrandLabelHelper.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\BrandLabelHelper.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\BrandLabelHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T19:57:27.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "Product.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\Product.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\Product.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\Product.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA6wCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T15:48:59.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "ProductImage.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ProductImage.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ProductImage.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ProductImage.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ProductImage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T15:48:50.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:45:31.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T16:45:34.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T18:28:55.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "CartViewModel.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\CartViewModel.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\CartViewModel.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\CartViewModel.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\CartViewModel.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T17:52:12.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-20T17:53:39.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebDienThoai\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebDienThoai\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-18T14:37:16.612Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\User.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\User.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\User.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\User.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wAkAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:44:28.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "ProductAccessory.cs",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\Models\\ProductAccessory.cs",
+              "RelativeDocumentMoniker": "WebDienThoai\\Models\\ProductAccessory.cs",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\Models\\ProductAccessory.cs",
+              "RelativeToolTip": "WebDienThoai\\Models\\ProductAccessory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T15:11:02.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "AddProductImageTable.sql",
+              "DocumentMoniker": "C:\\Users\\admin\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\721319145\\AddProductImageTable.sql",
+              "RelativeDocumentMoniker": "..\\Users\\admin\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\721319145\\AddProductImageTable.sql",
+              "ToolTip": "C:\\Users\\admin\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\721319145\\AddProductImageTable.sql",
+              "RelativeToolTip": "..\\Users\\admin\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\721319145\\AddProductImageTable.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-20T14:56:11.753Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "AddProductImageTable.sql",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\BackEndTRung\\TrungNguyen\\AddProductImageTable.sql",
+              "RelativeDocumentMoniker": "..\\Users\\admin\\Downloads\\BackEndTRung\\TrungNguyen\\AddProductImageTable.sql",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\BackEndTRung\\TrungNguyen\\AddProductImageTable.sql",
+              "RelativeToolTip": "..\\Users\\admin\\Downloads\\BackEndTRung\\TrungNguyen\\AddProductImageTable.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-03-20T14:56:11.424Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "modern-ui.css",
+              "DocumentMoniker": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\css\\modern-ui.css",
+              "RelativeDocumentMoniker": "WebDienThoai\\wwwroot\\css\\modern-ui.css",
+              "ToolTip": "C:\\TrungNguyen\\WebDienThoai\\wwwroot\\css\\modern-ui.css",
+              "RelativeToolTip": "WebDienThoai\\wwwroot\\css\\modern-ui.css",
+              "ViewState": "AgIAAOYAAAAAAAAAAAAlwPYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-03-18T14:39:03.85Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

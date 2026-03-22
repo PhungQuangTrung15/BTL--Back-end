@@ -1,0 +1,128 @@
+﻿@using WebDienThoai.Models
+@model Product
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    var accessoryCategoryValues = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "Accessories",
+        "Camera",
+        "Cáp sạc",
+        "Đế sạc",
+        "Giá đỡ",
+        "Kính cường lực",
+        "Miếng dán màn hình",
+        "Ốp điện thoại",
+        "Phụ kiện khác",
+        "Pin dự phòng",
+        "Sạc nhanh",
+        "Tai nghe",
+        "Túi/Ba lô"
+    };
+
+    bool IsAccessoryCategory(string category) => accessoryCategoryValues.Contains(CategoryLabelHelper.Normalize(category));
+}
+
+<style>
+    .form-container {
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.2s;
+            outline: none;
+        }
+
+            .form-group input:focus {
+                border-color: #4facfe;
+                box-shadow: 0 0 5px rgba(79,172,254,0.5);
+            }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="form-container">
+    <h2>Thêm sản phẩm</h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input name="ProductName" required />
+        </div>
+
+        <div class="form-group">
+            <label>Hãng</label>
+            <input name="Brand" required />
+        </div>
+
+        <div class="form-group">
+            <label>Danh mục</label>
+            @if (categories.Count > 0)
+            {
+                <select name="Category" required>
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category">@CategoryLabelHelper.DisplayLabel(category)</option>
+                    }
+                </select>
+            }
+            else
+            {
+                <input name="Category" required />
+            }
+        </div>
+
+        <div class="form-group">
+            <label>Giá</label>
+            <input name="Price" type="number" required />
+        </div>
+
+        <div class="form-group">
+            <label>Tồn kho</label>
+            <input name="Stock" type="number" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Lưu sản phẩm</button>
+    </form>
+</div>

@@ -1,0 +1,31 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class HomeController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public HomeController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            ViewBag.TotalProducts = _context.Products.Count();
+            ViewBag.TotalCategories = _context.Products.Select(p => p.Category).Distinct().Count();
+            ViewBag.TotalAccessories = _context.Accessories.Count();
+            ViewBag.TotalAccessoryTypes = _context.AccessoryTypes.Count();
+            ViewBag.TotalOrders = _context.Orders.Count();
+            ViewBag.PendingOrders = _context.Orders.Count(o => o.Status == "Pending");
+            ViewBag.CompletedOrders = _context.Orders.Count(o => o.Status == "Done");
+            ViewBag.TotalMembers = _context.Users.Count();
+            ViewBag.TotalRevenue = _context.Orders.Any() ? _context.Orders.Sum(o => o.TotalAmount) : 0;
+
+            return View();
+        }
+    }
+}

@@ -1,0 +1,184 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .metric-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        padding: 20px;
+        background: linear-gradient(180deg, #141420 0%, #11111b 100%);
+        border: 1px solid rgba(255,255,255,0.07);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .metric-card::after {
+        content: '';
+        position: absolute;
+        inset: auto -20px -30px auto;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: var(--glow);
+        filter: blur(20px);
+        pointer-events: none;
+    }
+
+    .metric-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--mut);
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .metric-value {
+        font-family: 'Syne', sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--txt);
+        margin-bottom: 6px;
+    }
+
+    .metric-note {
+        font-size: 13px;
+        color: var(--txt2);
+    }
+
+    .metric-icon {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.06);
+    }
+
+    .metric-products { --glow: rgba(79,172,254,0.18); }
+    .metric-accessories { --glow: rgba(108,99,255,0.18); }
+    .metric-types { --glow: rgba(255,193,7,0.18); }
+    .metric-orders { --glow: rgba(67,232,160,0.18); }
+    .metric-revenue { --glow: rgba(255,101,132,0.18); }
+
+    .panel-card {
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+
+    .section-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 20px;
+        margin-bottom: 8px;
+        font-weight: 800;
+    }
+
+    .section-subtitle {
+        color: var(--mut);
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .quick-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: var(--surf2);
+        color: var(--txt);
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,0.07);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .quick-link:hover {
+        background: var(--surf3);
+    }
+
+    @@media (max-width: 1100px) {
+        .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @@media (max-width: 640px) {
+        .dashboard-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="page-header" style="margin-bottom: 18px;">
+    <div>
+        <div class="page-title">Dashboard</div>
+        <div class="page-subtitle">Tổng quan vận hành cửa hàng</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="metric-card metric-products">
+        <div class="metric-icon"><i class="fas fa-box"></i></div>
+        <div class="metric-label">Sản phẩm</div>
+        <div class="metric-value">@ViewBag.TotalProducts</div>
+        <div class="metric-note">Tổng số sản phẩm đang kinh doanh</div>
+    </div>
+
+    <div class="metric-card metric-accessories">
+        <div class="metric-icon"><i class="fas fa-plug"></i></div>
+        <div class="metric-label">Phụ kiện</div>
+        <div class="metric-value">@ViewBag.TotalAccessories</div>
+        <div class="metric-note">Số phụ kiện trong hệ thống</div>
+    </div>
+
+    <div class="metric-card metric-types">
+        <div class="metric-icon"><i class="fas fa-tags"></i></div>
+        <div class="metric-label">Loại phụ kiện</div>
+        <div class="metric-value">@ViewBag.TotalAccessoryTypes</div>
+        <div class="metric-note">Danh mục phụ kiện đã tạo</div>
+    </div>
+
+    <div class="metric-card metric-orders">
+        <div class="metric-icon"><i class="fas fa-receipt"></i></div>
+        <div class="metric-label">Đơn hàng</div>
+        <div class="metric-value">@ViewBag.TotalOrders</div>
+        <div class="metric-note">@ViewBag.PendingOrders đơn chờ xử lý</div>
+    </div>
+
+    <div class="metric-card metric-revenue">
+        <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="metric-label">Doanh thu</div>
+        <div class="metric-value">@String.Format("{0:N0}", ViewBag.TotalRevenue) ₫</div>
+        <div class="metric-note">Tổng doanh thu lũy kế</div>
+    </div>
+</div>
+
+<div class="panel-card">
+    <div class="section-title">Quản trị nhanh</div>
+    <div class="section-subtitle">Truy cập nhanh các màn hình quản lý thường dùng</div>
+    <div class="quick-links">
+        <a class="quick-link" href="/Admin/Product/Create"><i class="fas fa-plus"></i> Thêm sản phẩm</a>
+        <a class="quick-link" href="/Admin/Accessory/Create"><i class="fas fa-plus"></i> Thêm phụ kiện</a>
+        <a class="quick-link" href="/Admin/Product"><i class="fas fa-list"></i> Danh sách sản phẩm</a>
+        <a class="quick-link" href="/Admin/Accessory"><i class="fas fa-list"></i> Danh sách phụ kiện</a>
+        <a class="quick-link" href="/Admin/Order"><i class="fas fa-receipt"></i> Quản lý đơn hàng</a>
+    </div>
+</div>

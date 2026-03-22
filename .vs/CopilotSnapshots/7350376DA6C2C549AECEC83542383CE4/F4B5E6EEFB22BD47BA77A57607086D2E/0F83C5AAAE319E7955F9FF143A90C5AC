@@ -1,0 +1,32 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.ViewComponents
+{
+    public class BrandMenuViewComponent : ViewComponent
+    {
+        private readonly DienthoaiContext _context;
+
+        public BrandMenuViewComponent(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IViewComponentResult Invoke()
+        {
+            var phoneBrands = new HashSet<string>(new[] { "Apple", "Samsung", "Sony", "Xiaomi", "Oppo", "Vivo", "Realme", "Asus", "Huawei", "Motorola", "Nokia", "OnePlus", "Google" }, StringComparer.OrdinalIgnoreCase);
+
+            var brands = _context.Products
+                .Select(p => p.Brand)
+                .Where(b => !string.IsNullOrWhiteSpace(b))
+                .AsEnumerable()
+                .Select(BrandLabelHelper.Normalize)
+                .Where(b => phoneBrands.Contains(b))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(b => b)
+                .ToList();
+
+            return View(brands);
+        }
+    }
+}

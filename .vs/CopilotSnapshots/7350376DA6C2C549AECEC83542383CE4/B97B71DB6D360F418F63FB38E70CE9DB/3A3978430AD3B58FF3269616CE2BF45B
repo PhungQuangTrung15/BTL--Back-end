@@ -1,0 +1,70 @@
+﻿using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+using WebDienThoai.Models.ViewModels;
+
+namespace WebDienThoai.Services;
+
+public sealed class NavigationMenuService : INavigationMenuService
+{
+    private readonly DienthoaiContext _context;
+
+    public NavigationMenuService(DienthoaiContext context)
+    {
+        _context = context;
+    }
+
+    public List<string> GetCategories()
+    {
+        var fixedCategories = new[]
+        {
+            "Accessories",
+            "Laptop",
+            "Smartwatch",
+            "Tablet",
+            "Camera",
+            "Cáp sạc",
+            "Đế sạc",
+            "Giá đỡ",
+            "Kính cường lực",
+            "Miếng dán màn hình",
+            "Ốp điện thoại",
+            "Phụ kiện khác",
+            "Pin dự phòng",
+            "Sạc nhanh",
+            "Tai nghe",
+            "Túi/Ba lô"
+        };
+
+        return _context.Products
+            .Select(p => p.Category)
+            .Where(c => !string.IsNullOrWhiteSpace(c))
+            .AsEnumerable()
+            .Select(CategoryLabelHelper.Normalize)
+            .Concat(fixedCategories)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(c => c)
+            .ToList();
+    }
+
+    public List<AccessoryType> GetAccessoryTypes()
+    {
+        return _context.AccessoryTypes
+            .AsNoTracking()
+            .OrderBy(t => t.TypeName)
+            .ToList();
+    }
+
+    public List<string> GetPhoneBrands()
+    {
+        return BrandLabelHelper.GetPhoneBrands().ToList();
+    }
+
+    public CombinedMenuViewModel GetCombinedMenu()
+    {
+        return new CombinedMenuViewModel
+        {
+            Categories = GetCategories(),
+            AccessoryTypes = GetAccessoryTypes()
+        };
+    }
+}

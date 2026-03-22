@@ -1,0 +1,295 @@
+﻿@model WebDienThoai.Models.ViewModels.AccessoryDetailsViewModel
+
+<style>
+    .accessory-details {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        padding: 22px;
+    }
+
+    .accessory-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: #7a7a7a;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .accessory-breadcrumb a {
+        color: #3c8dbc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .detail-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .detail-gallery,
+    .detail-info {
+        min-width: 0;
+    }
+
+    .detail-image {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        background: #f8f9fb;
+        border: 1px solid #e9edf3;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        max-height: 460px;
+    }
+
+    .type-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(60,141,188,.92);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .detail-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 8px;
+    }
+
+    .detail-subtitle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: #7a7a7a;
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .price-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        background: linear-gradient(180deg, #f8fbff 0%, #f4f8fc 100%);
+        border: 1px solid #e6eef7;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .price-current {
+        font-family: 'Syne', sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        color: #e0a800;
+    }
+
+    .price-original {
+        font-size: 16px;
+        color: #9aa3af;
+        text-decoration: line-through;
+        margin-left: 10px;
+    }
+
+    .discount-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #eaf7ef;
+        color: #00a65a;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .spec-item {
+        background: #f8f9fb;
+        border: 1px solid #e9edf3;
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
+
+    .spec-label {
+        color: #7a7a7a;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        margin-bottom: 6px;
+    }
+
+    .spec-value {
+        color: #1d1d1f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .description-box {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .description-box h5 {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 10px;
+    }
+
+    .description-box p {
+        color: #4f5965;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .action-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary-custom,
+    .btn-secondary-custom {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: transform .15s ease;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #3c8dbc 0%, #5aa2d8 100%);
+        color: #fff;
+    }
+
+    .btn-secondary-custom {
+        background: #fff;
+        border-color: #dfe4ea;
+        color: #1d1d1f;
+    }
+
+    .btn-primary-custom:hover,
+    .btn-secondary-custom:hover {
+        transform: translateY(-2px);
+    }
+
+    .section-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 22px 0 12px;
+    }
+
+    .section-title-row h2 {
+        font-size: 20px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin: 0;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+    }
+
+    .related-card {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 14px;
+        text-decoration: none;
+        overflow: hidden;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .related-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0,0,0,.08);
+    }
+
+    .related-image {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fb;
+        border-bottom: 1px solid #edf1f6;
+        overflow: hidden;
+    }
+
+    .related-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .related-name {
+        padding: 12px 12px 4px;
+        color: #1d1d1f;
+        font-weight: 700;
+    }
+
+    .related-meta {
+        padding: 0 12px 12px;
+        color: #7a7a7a;
+        font-size: 12px;
+    }
+
+    .empty-related {
+        background: #fff;
+        border: 1px dashed #dfe4ea;
+        border-radius: 14px;
+        padding: 24px;
+        color: #7a7a7a;
+    }
+
+    @@media (max-width: 992px) {
+        .detail-panel { grid-template-columns: 1fr; }
+    }
+
+    @@media (max-width: 768px) {
+        .accessory-details { padding: 16px; }
+        .spec-grid { grid-template-columns: 1fr; }
+        .price-box { flex-direction: column; align-items: flex-start; }
+        .action-row { flex-direction: column; }
+        .related-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        .detail-title { font-size: 24px; }
+    }
+</style>
+
+@Html.Raw(Model?.Markup ?? string.Empty)

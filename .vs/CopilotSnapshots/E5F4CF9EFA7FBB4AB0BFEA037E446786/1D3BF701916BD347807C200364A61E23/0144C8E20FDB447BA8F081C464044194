@@ -1,0 +1,25 @@
+﻿@model WebDienThoai.Models.Product
+
+<div class="row">
+    <div class="col-md-5">
+        <img src="https://via.placeholder.com/400"
+             class="img-fluid rounded shadow" />
+    </div>
+
+    <div class="col-md-7">
+        <h3>@Model.ProductName</h3>
+
+        <p><b>Hãng:</b> @Model.Brand</p>
+        <p><b>Loại:</b> @Model.Category</p>
+        <p><b>Tương thích:</b> @Model.Compatible</p>
+
+        <h4 class="text-danger">
+            @(Model.SalePrice ?? Model.Price) VNĐ
+        </h4>
+
+        <a href="/Cart/Add?productId=@Model.ProductId"
+               class="btn btn-success mt-3">
+            Thêm vào giỏ
+        </a>
+    </div>
+</div>

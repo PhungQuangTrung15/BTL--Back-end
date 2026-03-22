@@ -1,0 +1,58 @@
+﻿@model List<WebDienThoai.Models.CartViewModel>
+
+<h2 class="mb-4">Giỏ hàng của bạn</h2>
+
+<table class="table table-bordered align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>Ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tổng</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @{
+            decimal total = 0;
+        }
+
+        @foreach (var item in Model)
+        {
+            var sum = item.Price * item.Quantity;
+            total += sum;
+
+            <tr>
+                <td style="width:100px">
+                    <img src="@item.ImagePath"
+                         style="width:80px; height:80px; object-fit:cover; border-radius:8px;" />
+                </td>
+
+                <td>@item.ProductName</td>
+
+                <td>@item.Price VNĐ</td>
+
+                <td>@item.Quantity</td>
+
+                <td class="text-danger fw-bold">@sum VNĐ</td>
+
+                <td>
+                    <a href="/Cart/Remove/@item.CartItemId"
+                           class="btn btn-sm btn-danger">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4 class="text-end text-danger">Tổng: @total VNĐ</h4>
+
+<div class="text-end">
+    <a href="/Order/Checkout" class="btn btn-success">
+        Thanh toán
+    </a>
+</div>

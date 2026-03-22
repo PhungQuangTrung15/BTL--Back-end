@@ -1,0 +1,69 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class OrderController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public OrderController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(string? status = null, string? search = null)
+        {
+            IQueryable<Order> query = _context.Orders.OrderByDescending(o => o.OrderId);
+
+            if (!string.IsNullOrWhiteSpace(status) && !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(o => o.Status == status);
+            }
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+                query = query.Where(o =>
+                    o.OrderId.ToString().Contains(search) ||
+                    o.ShippingAddress.Contains(search) ||
+                    (o.User.FullName != null && o.User.FullName.Contains(search)) ||
+                    o.User.UserName.Contains(search));
+            }
+
+            ViewBag.CurrentStatus = status ?? "All";
+            ViewBag.SearchQuery = search;
+            return View(query.ToList());
+        }
+
+        public IActionResult Details(int id)
+        {
+            var order = _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.Product)
+                .FirstOrDefault(o => o.OrderId == id);
+
+            if (order == null)
+                return NotFound();
+
+            return View(order);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateStatus(int id, string status)
+        {
+            var order = _context.Orders.Find(id);
+            if (order != null)
+            {
+                order.Status = status;
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Đã cập nhật trạng thái đơn hàng.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

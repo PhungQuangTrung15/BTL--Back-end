@@ -1,0 +1,3 @@
+﻿@model WebDienThoai.Models.ViewModels.AccessoryDetailsViewModel
+
+@Html.Raw(Model?.Markup ?? string.Empty)

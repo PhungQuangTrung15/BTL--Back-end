@@ -1,0 +1,64 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .dashboard {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1;
+        min-width: 250px;
+        padding: 20px;
+        border-radius: 10px;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card h3 {
+        margin: 0;
+        font-size: 18px;
+        opacity: 0.9;
+    }
+
+    .card p {
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .products { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .orders   { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .revenue  { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+</style>
+
+<h2>Dashboard</h2>
+
+<div class="dashboard">
+    <div class="card products">
+        <h3>Sản phẩm</h3>
+        <p>@ViewBag.TotalProducts</p>
+    </div>
+
+    <div class="card orders">
+        <h3>Đơn hàng</h3>
+        <p>@ViewBag.TotalOrders</p>
+    </div>
+
+    <div class="card revenue">
+        <h3>Doanh thu</h3>
+        <p>@ViewBag.TotalRevenue VNĐ</p>
+    </div>
+</div>

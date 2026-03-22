@@ -1,0 +1,89 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+using Microsoft.AspNetCore.Http;
+
+public class OrderController : Controller
+{
+    private readonly DienthoaiContext _context;
+
+    public OrderController(DienthoaiContext context)
+    {
+        _context = context;
+    }
+
+    public IActionResult Checkout()
+    {
+        var userId = HttpContext.Session.GetInt32("UserId");
+        if (userId == null)
+            return RedirectToAction("Login", "Account");
+
+        var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+        if (cart == null)
+            return View(new List<CartViewModel>());
+
+        var items = _context.CartItems
+            .Where(c => c.CartId == cart.CartId)
+            .Select(c => new CartViewModel
+            {
+                CartItemId = c.CartItemId,
+                ProductName = _context.Products.Where(p => p.ProductId == c.ProductId).Select(p => p.ProductName).FirstOrDefault() ?? string.Empty,
+                Price = _context.Products.Where(p => p.ProductId == c.ProductId).Select(p => p.Price).FirstOrDefault(),
+                Quantity = c.Quantity,
+                ImagePath = _context.Products.Where(p => p.ProductId == c.ProductId).Select(p => p.ImagePath).FirstOrDefault() ?? string.Empty
+            })
+            .ToList();
+
+        return View(items);
+    }
+
+    [HttpPost]
+    public IActionResult Checkout(string address)
+    {
+        var userId = HttpContext.Session.GetInt32("UserId");
+        if (userId == null)
+            return RedirectToAction("Login", "Account");
+
+        var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+        if (cart == null)
+            return RedirectToAction("Index", "Cart");
+
+        var items = _context.CartItems
+            .Where(c => c.CartId == cart.CartId)
+            .ToList();
+
+        decimal total = 0;
+
+        foreach (var item in items)
+        {
+            var product = _context.Products.Find(item.ProductId);
+            total += product.Price * item.Quantity;
+        }
+
+        var order = new Order
+        {
+            UserId = userId.Value,
+            TotalAmount = total,
+            ShippingAddress = address,
+            Status = "Pending"
+        };
+
+        _context.Orders.Add(order);
+        _context.SaveChanges();
+
+        foreach (var item in items)
+        {
+            _context.OrderItems.Add(new OrderItem
+            {
+                OrderId = order.OrderId,
+                ProductId = item.ProductId,
+                Quantity = item.Quantity,
+                UnitPrice = _context.Products.Find(item.ProductId).Price
+            });
+        }
+
+        _context.CartItems.RemoveRange(items);
+        _context.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
+    }
+}

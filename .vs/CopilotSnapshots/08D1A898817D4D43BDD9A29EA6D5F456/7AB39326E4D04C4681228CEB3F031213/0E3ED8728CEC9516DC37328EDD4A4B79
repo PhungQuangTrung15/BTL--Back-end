@@ -1,0 +1,63 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Data;
+using WebDienThoai.Models;
+
+public class OrderController : Controller
+{
+    private readonly AppDbContext _context;
+
+    public OrderController(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    public IActionResult Checkout()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult Checkout(string address, int userId = 2)
+    {
+        var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+
+        var items = _context.CartItems
+            .Where(c => c.CartId == cart.CartId)
+            .ToList();
+
+        decimal total = 0;
+
+        foreach (var item in items)
+        {
+            var product = _context.Products.Find(item.ProductId);
+            total += product.Price * item.Quantity;
+        }
+
+        var order = new Order
+        {
+            UserId = userId,
+            TotalAmount = total,
+            ShippingAddress = address,
+            Status = "Pending"
+        };
+
+        _context.Orders.Add(order);
+        _context.SaveChanges();
+
+        foreach (var item in items)
+        {
+            _context.OrderItems.Add(new OrderItem
+            {
+                OrderId = order.OrderId,
+                ProductId = item.ProductId,
+                Quantity = item.Quantity,
+                UnitPrice = _context.Products.Find(item.ProductId).Price
+            });
+        }
+
+        _context.CartItems.RemoveRange(items);
+        _context.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
+    }
+}

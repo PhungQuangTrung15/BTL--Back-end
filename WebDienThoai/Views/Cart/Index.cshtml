@@ -1,0 +1,249 @@
+﻿@model WebDienThoai.Models.ViewModels.CartIndexViewModel
+
+<style>
+    .cart-page {
+        display: grid;
+        gap: 18px;
+    }
+
+    .cart-header {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 0;
+        padding: 18px 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    .cart-header h1 {
+        margin: 0 0 4px;
+        font-size: 26px;
+        font-weight: 800;
+        color: #1d1d1f;
+    }
+
+    .cart-header p {
+        margin: 0;
+        color: #7a7a7a;
+        font-size: 13px;
+    }
+
+    .cart-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(300px, .9fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .cart-items {
+        display: grid;
+        gap: 14px;
+    }
+
+    .cart-item {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #ececec;
+        border-radius: 0;
+        padding: 14px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.03);
+    }
+
+    .item-image {
+        width: 110px;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fb;
+        border: 1px solid #edf1f6;
+        overflow: hidden;
+    }
+
+    .item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .item-details { min-width: 0; }
+
+    .item-name {
+        font-size: 16px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 6px;
+    }
+
+    .item-price {
+        font-family: 'Syne', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: #e0a800;
+        margin-bottom: 10px;
+    }
+
+    .item-controls { margin-top: 6px; }
+
+    .qty-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #dfe4ea;
+        background: #fff;
+        overflow: hidden;
+    }
+
+    .qty-form button {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: #f4f6f9;
+        color: #1d1d1f;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .qty-form button:disabled { opacity: .45; cursor: not-allowed; }
+
+    .qty-control input[type="number"] {
+        width: 56px;
+        height: 40px;
+        border: 0;
+        text-align: center;
+        outline: none;
+        font-weight: 700;
+        background: #fff;
+    }
+
+    .item-total {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1d1d1f;
+        white-space: nowrap;
+    }
+
+    .item-remove {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #ff6584;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        margin-top: 8px;
+        justify-self: end;
+    }
+
+    .summary-card {
+        background: #fff;
+        border: 1px solid #e9edf3;
+        border-radius: 0;
+        padding: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        position: sticky;
+        top: 18px;
+    }
+
+    .summary-label {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1d1d1f;
+        margin-bottom: 14px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        color: #4f5965;
+        font-size: 14px;
+    }
+
+    .summary-row.total {
+        border-top: 1px solid #e9edf3;
+        margin-top: 8px;
+        padding-top: 14px;
+        font-size: 16px;
+        font-weight: 800;
+        color: #1d1d1f;
+    }
+
+    .summary-actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .btn-checkout,
+    .btn-continue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 14px;
+        border-radius: 0;
+        text-decoration: none;
+        font-weight: 700;
+        border: 1px solid transparent;
+    }
+
+    .btn-checkout {
+        background: #f2c318;
+        border-color: #e2b20e;
+        color: #1d1d1f;
+    }
+
+    .btn-continue {
+        background: #fff;
+        border-color: #d9d9d9;
+        color: #1d1d1f;
+    }
+
+    .empty-cart {
+        background: #fff;
+        border: 1px dashed #dfe4ea;
+        border-radius: 0;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .empty-cart-icon {
+        font-size: 48px;
+        color: #c5c5c5;
+        margin-bottom: 14px;
+    }
+
+    .empty-cart-text {
+        color: #5a5a72;
+        margin-bottom: 16px;
+        font-size: 15px;
+    }
+
+    @@media (max-width: 992px) {
+        .cart-container { grid-template-columns: 1fr; }
+        .summary-card { position: static; }
+    }
+
+    @@media (max-width: 768px) {
+        .cart-item {
+            grid-template-columns: 86px minmax(0, 1fr);
+        }
+
+        .item-image {
+            width: 86px;
+            height: 86px;
+        }
+
+        .item-total,
+        .item-remove {
+            grid-column: 2;
+            justify-self: start;
+        }
+    }
+</style>
+
+@Html.Raw(Model?.Markup ?? string.Empty)

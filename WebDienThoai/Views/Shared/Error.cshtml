@@ -1,0 +1,56 @@
+﻿@model WebDienThoai.Models.ViewModels.ErrorMarkupViewModel
+
+<style>
+    .error-page {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border: 1px solid #e5e5ea;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        padding: 28px;
+    }
+
+    .error-page h1 {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+    .error-page h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    .error-page h3 {
+        font-size: 18px;
+        margin-top: 24px;
+        margin-bottom: 10px;
+    }
+
+    .error-page p {
+        color: #5f6368;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .error-page code {
+        background: #f5f5f7;
+        padding: 2px 6px;
+        border-radius: 6px;
+    }
+
+    .error-page .text-danger {
+        color: #d92d20 !important;
+    }
+
+    @@media (max-width: 768px) {
+        .error-page {
+            margin: 20px 12px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="error-page">
+    @Html.Raw(Model?.Markup ?? string.Empty)
+</div>

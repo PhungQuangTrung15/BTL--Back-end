@@ -1,0 +1,45 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.ViewComponents
+{
+    public class CombinedMenuViewComponent : ViewComponent
+    {
+        private readonly DienthoaiContext _context;
+
+        public CombinedMenuViewComponent(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IViewComponentResult Invoke()
+        {
+            var categories = _context.Products
+                .Select(p => p.Category)
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .AsEnumerable()
+                .Select(CategoryLabelHelper.Normalize)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToList();
+
+            var accessoryTypes = _context.AccessoryTypes
+                .OrderBy(t => t.TypeName)
+                .ToList();
+
+            var data = new CombinedMenuData
+            {
+                Categories = categories,
+                AccessoryTypes = accessoryTypes
+            };
+
+            return View(data);
+        }
+    }
+
+    public class CombinedMenuData
+    {
+        public List<string> Categories { get; set; } = new List<string>();
+        public List<AccessoryType> AccessoryTypes { get; set; } = new List<AccessoryType>();
+    }
+}

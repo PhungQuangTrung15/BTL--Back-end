@@ -1,0 +1,424 @@
+﻿@using WebDienThoai.Models
+@model Product
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 30px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #333;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .form-subtitle {
+        text-align: center;
+        color: #999;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .form-section {
+        margin-bottom: 35px;
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: all 0.3s;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #4facfe;
+        box-shadow: 0 0 8px rgba(79,172,254,0.3);
+        background-color: #f8faff;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .price-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .image-upload {
+        border: 2px dashed #4facfe;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: #f8faff;
+    }
+
+    .image-upload:hover {
+        background: #f0f8ff;
+        border-color: #00f2fe;
+    }
+
+    .image-upload input[type="file"] {
+        display: none;
+    }
+
+    .image-upload-text {
+        color: #4facfe;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .image-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #f0f0f0;
+        aspect-ratio: 1;
+    }
+
+    .image-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .image-item:hover .image-overlay {
+        opacity: 1;
+    }
+
+    .image-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .btn-main {
+        background: #ffc107;
+        color: #333;
+    }
+
+    .btn-main:hover {
+        background: #ffb300;
+    }
+
+    .btn-delete-img {
+        background: #ff6584;
+        color: white;
+    }
+
+    .btn-delete-img:hover {
+        background: #ff4561;
+    }
+
+    .main-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #ffc107;
+        color: #333;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(79,172,254,0.4);
+    }
+
+    .btn-cancel {
+        background: #f0f0f0;
+        color: #333;
+    }
+
+    .btn-cancel:hover {
+        background: #e0e0e0;
+    }
+
+    .no-images {
+        text-align: center;
+        color: #999;
+        padding: 30px;
+        background: #f9f9f9;
+        border-radius: 8px;
+    }
+
+    @@media (max-width: 600px) {
+        .form-container {
+            padding: 20px;
+            margin: 15px auto;
+        }
+
+        .form-row,
+        .price-row {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-group {
+            flex-direction: column;
+        }
+
+        .image-gallery {
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        }
+    }
+</style>
+
+<div class="form-container">
+    <h2>📝 Sửa sản phẩm</h2>
+    <p class="form-subtitle">Cập nhật thông tin sản phẩm</p>
+
+    <form method="post" asp-action="Edit" asp-controller="Product" asp-area="Admin" enctype="multipart/form-data">
+        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+        <!-- Thông tin cơ bản -->
+        <div class="form-section">
+            <div class="section-title">📋 Thông tin cơ bản</div>
+
+            <div class="form-group">
+                <label>Tên sản phẩm <span style="color: red;">*</span></label>
+                <input name="ProductName" value="@Model.ProductName" required placeholder="Nhập tên sản phẩm" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Hãng <span style="color: red;">*</span></label>
+                    <input name="Brand" value="@Model.Brand" required placeholder="VD: Apple, Samsung" />
+                </div>
+
+                <div class="form-group">
+                    <label>Danh mục <span style="color: red;">*</span></label>
+                    <input name="Category" value="@Model.Category" required placeholder="VD: iPhone, Smartphone" />
+                </div>
+            </div>
+
+            <div class="price-row">
+                <div class="form-group">
+                    <label>Giá (VNĐ) <span style="color: red;">*</span></label>
+                    <input name="Price" type="number" step="1000" value="@Model.Price" required placeholder="Giá bán" />
+                </div>
+
+                <div class="form-group">
+                    <label>Giá khuyến mãi (VNĐ)</label>
+                    <input name="SalePrice" type="number" step="1000" value="@Model.SalePrice" placeholder="Để trống nếu không có" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tồn kho <span style="color: red;">*</span></label>
+                    <input name="Stock" type="number" value="@Model.Stock" required placeholder="Số lượng tồn kho" />
+                </div>
+
+                <div class="form-group">
+                    <label>Đường dẫn ảnh chính</label>
+                    <input name="ImagePath" value="@Model.ImagePath" placeholder="VD: /images/product.jpg" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tương thích với</label>
+                <textarea name="Compatible" rows="3" placeholder="Mô tả sản phẩm tương thích với...">@Model.Compatible</textarea>
+            </div>
+        </div>
+
+        <!-- Quản lý ảnh -->
+        <div class="form-section">
+            <div class="section-title">🖼️ Quản lý ảnh sản phẩm</div>
+
+            <div class="form-group">
+                <label>Thêm ảnh mới</label>
+                <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                    <input type="file" id="imageInput" name="images" multiple accept="image/*" />
+                    <div class="image-upload-text">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display: inline; vertical-align: middle; margin-right: 8px;">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        Nhấp để chọn ảnh hoặc kéo thả tại đây
+                    </div>
+                </div>
+                <small style="color: #999; display: block; margin-top: 8px;">Định dạng: JPG, PNG, GIF. Kích thước tối đa: 5MB</small>
+            </div>
+
+            @if (Model.ProductImages != null && Model.ProductImages.Count > 0)
+            {
+                <div class="form-group">
+                    <label>Ảnh hiện tại</label>
+                    <div class="image-gallery">
+                        @foreach (var img in Model.ProductImages.OrderBy(x => x.DisplayOrder))
+                        {
+                            <div class="image-item">
+                                <img src="@img.ImagePath" alt="Product Image" />
+                                @if (img.IsMain)
+                                {
+                                    <div class="main-badge">⭐ Chính</div>
+                                }
+                                <div class="image-overlay">
+                                    @if (!img.IsMain)
+                                    {
+                                        <a href="@Url.Action("SetMainImage", "Product", new { area = "Admin", productId = Model.ProductId, imageId = img.ProductImageId })" class="image-btn btn-main">
+                                            ⭐ Đặt làm ảnh chính
+                                        </a>
+                                    }
+                                    <a href="@Url.Action("DeleteImage", "Product", new { area = "Admin", productId = Model.ProductId, imageId = img.ProductImageId })" class="image-btn btn-delete-img" onclick="return confirm('Xóa ảnh này?')">
+                                        🗑️ Xóa
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="no-images">
+                    <p>Chưa có ảnh sản phẩm nào</p>
+                </div>
+            }
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">💾 Lưu thay đổi</button>
+            <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn-cancel">❌ Hủy</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Xử lý drag & drop
+    const imageUpload = document.querySelector('.image-upload');
+    const imageInput = document.getElementById('imageInput');
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        imageUpload.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        imageUpload.addEventListener(eventName, () => {
+            imageUpload.style.background = '#f0f8ff';
+        });
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        imageUpload.addEventListener(eventName, () => {
+            imageUpload.style.background = '#f8faff';
+        });
+    });
+
+    imageUpload.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        imageInput.files = files;
+    });
+</script>

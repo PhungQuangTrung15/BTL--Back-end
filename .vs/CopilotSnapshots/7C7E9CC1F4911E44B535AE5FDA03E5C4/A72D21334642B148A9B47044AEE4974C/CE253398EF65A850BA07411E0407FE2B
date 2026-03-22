@@ -1,0 +1,174 @@
+﻿@using WebDienThoai.Models
+@model List<AccessoryType>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+    }
+
+    .page-title {
+        font-family: 'Syne', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--txt);
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 4px;
+    }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--acc) 0%, #8b85ff 100%);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 4px 18px rgba(108,99,255,0.35);
+    }
+
+    .panel {
+        background: #13131e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel-toolbar { display:flex; align-items:center; gap:12px; padding:16px 22px; border-bottom:1px solid rgba(255,255,255,0.07); flex-wrap:wrap; }
+    .search-box { display:flex; align-items:center; gap:9px; background:#1c1c2e; border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:8px 14px; flex:1; max-width:320px; }
+    .search-box input { background:none; border:none; outline:none; color:#e4e4f0; font-family:'DM Sans', sans-serif; font-size:13px; width:100%; }
+    .search-box input::placeholder { color:#5a5a72; }
+    .chip { padding:6px 12px; border-radius:999px; font-size:12px; color:#a89dff; background: rgba(108,99,255,0.12); border:1px solid rgba(108,99,255,0.18); text-decoration:none; }
+    .chip.active { background: rgba(79,172,254,0.18); color:#4facfe; border-color: rgba(79,172,254,0.28); }
+    .toolbar-actions { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #5a5a72; border-bottom-color: rgba(255,255,255,0.07); }
+    td { color: #e4e4f0; }
+
+    .type-link { color:#fff; text-decoration:none; font-weight:700; }
+    .type-link:hover { color:#4facfe; }
+
+    .type-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(79,172,254,0.12);
+        color: #4facfe;
+        font-weight: 600;
+    }
+
+    .muted { color: #9898b0; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+    }
+    .btn-edit { background: rgba(79,172,254,0.1); color: #4facfe; border-color: rgba(79,172,254,0.2); }
+    .btn-delete { background: rgba(255,101,132,0.1); color: #ff6584; border-color: rgba(255,101,132,0.2); }
+
+    .empty-state { text-align: center; padding: 50px 20px; color: #5a5a72; }
+
+    @@media (max-width: 768px) {
+        .page-header { flex-direction: column; align-items: stretch; }
+        .actions { flex-direction: column; }
+        table { display: block; overflow-x: auto; }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <div class="page-title">Loại phụ kiện</div>
+        <div class="page-subtitle">Quản lý nhóm và phân loại phụ kiện</div>
+    </div>
+    <a asp-area="Admin" asp-controller="AccessoryType" asp-action="Create" class="btn-add"><i class="fas fa-plus"></i> Thêm loại</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="panel">
+    <div class="panel-toolbar">
+        <form class="search-box" method="get" asp-area="Admin" asp-controller="AccessoryType" asp-action="Index">
+            <i class="fas fa-search" style="color:#5a5a72"></i>
+            <input type="text" name="search" value="@(ViewBag.SearchQuery as string ?? string.Empty)" placeholder="Tìm kiếm loại phụ kiện..." />
+        </form>
+        <div class="toolbar-actions">
+            <a class="chip @(ViewBag.SearchQuery == null ? "active" : "")" asp-area="Admin" asp-controller="AccessoryType" asp-action="Index">Tất cả</a>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên loại</th>
+                <th>Icon</th>
+                <th>Mô tả</th>
+                <th>Số phụ kiện</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var type in Model)
+                {
+                    <tr>
+                        <td><a class="type-link" asp-area="Admin" asp-controller="AccessoryType" asp-action="Edit" asp-route-id="@type.AccessoryTypeId"><span class="type-chip">@type.TypeName</span></a></td>
+                        <td class="muted">@type.Icon</td>
+                        <td class="muted">@type.Description</td>
+                        <td>@type.Accessories?.Count ?? 0</td>
+                        <td>
+                            <div class="actions">
+                                <a asp-area="Admin" asp-controller="AccessoryType" asp-action="Edit" asp-route-id="@type.AccessoryTypeId" class="btn-action btn-edit"><i class="fas fa-pen"></i> Sửa</a>
+                                <a asp-area="Admin" asp-controller="AccessoryType" asp-action="Delete" asp-route-id="@type.AccessoryTypeId" class="btn-action btn-delete" onclick="return confirm('Xóa loại phụ kiện này?')"><i class="fas fa-trash"></i> Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <i class="fas fa-tags" style="font-size:40px;opacity:.4"></i>
+                            <p class="mb-0 mt-2">Chưa có loại phụ kiện nào</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

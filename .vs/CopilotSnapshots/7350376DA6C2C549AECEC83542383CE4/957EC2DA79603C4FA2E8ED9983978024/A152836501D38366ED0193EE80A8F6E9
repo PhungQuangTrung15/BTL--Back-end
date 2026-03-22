@@ -1,0 +1,3 @@
+﻿@model WebDienThoai.Models.ViewModels.CheckoutViewModel
+
+@Html.Raw(Model?.Markup ?? string.Empty)

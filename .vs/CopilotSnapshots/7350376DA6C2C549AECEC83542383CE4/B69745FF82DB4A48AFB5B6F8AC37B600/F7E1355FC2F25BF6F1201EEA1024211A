@@ -1,0 +1,791 @@
+﻿@model List<WebDienThoai.Models.Product>
+
+@{
+    var allProducts = Model ?? new List<WebDienThoai.Models.Product>();
+    var categories = ViewBag.Categories as List<string> ?? allProducts
+        .Where(p => !string.IsNullOrWhiteSpace(p.Category))
+        .Select(p => WebDienThoai.Models.CategoryLabelHelper.Normalize(p.Category))
+        .Distinct()
+        .OrderBy(c => c)
+        .ToList();
+
+    var groupedProducts = allProducts
+        .GroupBy(p => string.IsNullOrWhiteSpace(p.Category) ? "Khác" : WebDienThoai.Models.CategoryLabelHelper.Normalize(p.Category))
+        .OrderBy(g => g.Key)
+        .ToList();
+
+    var searchQuery = ViewBag.SearchQuery as string;
+    var isFilteredPage = ViewBag.CategoryName != null || ViewBag.BrandName != null;
+    var isSearchPage = !string.IsNullOrWhiteSpace(searchQuery);
+    var brands = ViewBag.Brands as List<string> ?? new List<string>();
+    var accessoryTypes = ViewBag.AccessoryTypes as List<WebDienThoai.Models.AccessoryType> ?? new List<WebDienThoai.Models.AccessoryType>();
+
+    string? GetProductImage(WebDienThoai.Models.Product item)
+    {
+        var image = item.ProductImages?.FirstOrDefault(x => x.IsMain)
+            ?? item.ProductImages?.OrderBy(x => x.DisplayOrder).FirstOrDefault();
+
+        return !string.IsNullOrWhiteSpace(image?.ImagePath)
+            ? image!.ImagePath
+            : item.ImagePath;
+    }
+
+    var heroTitle = isSearchPage
+        ? $"Kết quả tìm kiếm cho \"{searchQuery}\""
+        : ViewBag.CategoryName as string ?? ViewBag.BrandName as string ?? "VUA PHU KIEN";
+
+    var heroSubtitle = isSearchPage
+        ? $"Tìm thấy {ViewBag.ProductCount} sản phẩm phù hợp với từ khóa"
+        : ViewBag.CategoryName != null
+            ? $"Tìm thấy {ViewBag.ProductCount} sản phẩm trong danh mục này"
+            : ViewBag.BrandName != null
+                ? $"Tìm thấy {ViewBag.ProductCount} sản phẩm từ thương hiệu này"
+                : "Phụ kiện, thiết bị và đồ công nghệ bán chạy nhất";
+
+    var sections = isFilteredPage || isSearchPage
+        ? groupedProducts.ToList()
+        : groupedProducts.Take(4).ToList();
+
+    var features = new[]
+    {
+        new { Icon = "fa-truck-fast", Title = "Giao hàng nhanh", Text = "Nhận hàng sớm, theo dõi đơn dễ dàng" },
+        new { Icon = "fa-shield-halved", Title = "Bảo hành chính hãng", Text = "Cam kết hỗ trợ đổi trả rõ ràng" },
+        new { Icon = "fa-headset", Title = "Hỗ trợ 24/7", Text = "Tư vấn mua hàng và kỹ thuật liên tục" },
+        new { Icon = "fa-credit-card", Title = "Thanh toán an toàn", Text = "Đa dạng phương thức thanh toán" }
+    };
+}
+
+<style>
+    .storefront {
+        display: grid;
+        gap: 14px;
+    }
+
+    .storefront-top {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 14px;
+        align-items: stretch;
+    }
+
+    .category-sidebar,
+    .hero-panel,
+    .category-section {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f4c51f;
+        color: #2d2d2d;
+        font-weight: 800;
+        padding: 12px 14px;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+
+    .sidebar-section {
+        border-top: 1px solid #f1f1f1;
+    }
+
+    .sidebar-subheading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: #fafafa;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #444;
+    }
+
+    .sidebar-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 490px;
+        overflow: auto;
+    }
+
+    .sidebar-list li + li {
+        border-top: 1px solid #f1f1f1;
+    }
+
+    .sidebar-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: #222;
+        text-decoration: none;
+        padding: 10px 14px;
+        font-size: 14px;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar-item:hover {
+        background: #fff7d6;
+        color: #d39b00;
+    }
+
+    .sidebar-item small {
+        color: #888;
+        font-size: 11px;
+    }
+
+    .hero-panel {
+        position: relative;
+        min-height: 490px;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 30%),
+            linear-gradient(135deg, #dfe6ea 0%, #c8d1d8 52%, #bfc8d0 100%);
+        padding: 24px;
+        display: grid;
+        align-items: end;
+    }
+
+    .hero-panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(255,255,255,0.25), transparent 45%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 470px;
+        color: #fff;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.18);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+    }
+
+    .hero-title {
+        font-size: 54px;
+        line-height: 0.95;
+        font-weight: 900;
+        letter-spacing: -2px;
+        margin: 0 0 12px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        line-height: 1.5;
+        max-width: 380px;
+        margin-bottom: 18px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-hero {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        padding: 12px 18px;
+        font-weight: 700;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-hero:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-hero.primary {
+        background: #2f3a4a;
+        color: #fff;
+    }
+
+    .btn-hero.secondary {
+        background: rgba(255, 255, 255, 0.85);
+        color: #2f3a4a;
+    }
+
+    .hero-art {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .hero-device {
+        position: absolute;
+        right: 36px;
+        bottom: 36px;
+        width: 330px;
+        height: 240px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #242424 0%, #404040 100%);
+        box-shadow: 0 24px 50px rgba(0,0,0,0.25);
+        transform: skewX(-8deg);
+        opacity: 0.92;
+    }
+
+    .hero-device::before,
+    .hero-device::after {
+        content: '';
+        position: absolute;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.12);
+    }
+
+    .hero-device::before {
+        width: 92px;
+        height: 145px;
+        left: 28px;
+        top: 46px;
+    }
+
+    .hero-device::after {
+        width: 170px;
+        height: 130px;
+        right: 28px;
+        bottom: 30px;
+        background: linear-gradient(135deg, #e8eef6 0%, #8ba4c7 100%);
+    }
+
+    .brand-strip,
+    .feature-strip {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .brand-strip {
+        padding: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .brand-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid #ececec;
+        background: #fafafa;
+        color: #222;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        border-radius: 999px;
+        transition: all 0.15s ease;
+    }
+
+    .brand-chip:hover {
+        border-color: #f4c51f;
+        background: #fff9e1;
+        color: #b98b00;
+    }
+
+    .brand-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2f3a4a, #f4c51f);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .feature-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+    }
+
+    .feature-card {
+        padding: 18px 16px;
+        background: #fff;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .feature-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #fff8d8;
+        color: #d39b00;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .feature-card p {
+        margin: 0;
+        color: #666;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .section-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 6px;
+        padding: 10px 8px;
+        border-bottom: 2px solid #e9e9e9;
+        background: #fff;
+    }
+
+    .section-title-row h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #333;
+    }
+
+    .section-title-row a {
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .section-title-row a:hover {
+        color: #d39b00;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .product-card {
+        background: #fff;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #ededed;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .product-media {
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: #fff;
+        position: relative;
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #34C759;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+    }
+
+    .product-media img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .product-body {
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        border-top: 1px solid #f3f3f3;
+    }
+
+    .product-name {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #222;
+        line-height: 1.35;
+        min-height: 42px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .product-price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .price-current {
+        font-size: 16px;
+        font-weight: 800;
+        color: #d39b00;
+    }
+
+    .price-original {
+        color: #888;
+        text-decoration: line-through;
+        font-size: 13px;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .btn-product {
+        flex: 1;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 12px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 4px;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-details {
+        background: #f4f4f4;
+        color: #333;
+    }
+
+    .btn-details:hover {
+        background: #e9e9e9;
+    }
+
+    .btn-add-cart {
+        background: #f4c51f;
+        color: #2d2d2d;
+    }
+
+    .btn-add-cart:hover {
+        background: #ebb90b;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #777;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+    }
+
+    @@media (max-width: 992px) {
+        .storefront-top {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-panel {
+            min-height: 360px;
+        }
+
+        .hero-title {
+            font-size: 38px;
+        }
+
+        .hero-device {
+            right: 10px;
+            bottom: 14px;
+            width: 240px;
+            height: 170px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .product-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .product-media {
+            height: 160px;
+        }
+
+        .sidebar-list {
+            max-height: 280px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-panel {
+            padding: 18px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="storefront">
+    @if (!isFilteredPage)
+    {
+        <div class="storefront-top">
+            <aside class="category-sidebar">
+                <div class="sidebar-heading">
+                    <i class="fas fa-bars"></i>
+                    <span>Danh mục</span>
+                </div>
+                <ul class="sidebar-list">
+                    <li>
+                        <a class="sidebar-item" asp-controller="Home" asp-action="Index">
+                            <span>Tất cả sản phẩm</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="sidebar-section">
+                        <div class="sidebar-subheading">
+                            <i class="fas fa-mobile-screen-button"></i>
+                            <span>Điện thoại & thiết bị</span>
+                        </div>
+                    </li>
+                    @if (categories.Count > 0)
+                    {
+                        @foreach (var category in categories)
+                        {
+                            <li>
+                                <a class="sidebar-item" asp-controller="Home" asp-action="Category" asp-route-name="@category">
+                                    <span>@category</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li><div class="p-3 text-muted">Chưa có danh mục</div></li>
+                    }
+
+                    <li class="sidebar-section">
+                        <div class="sidebar-subheading">
+                            <i class="fas fa-plug-circle-bolt"></i>
+                            <span>Phụ kiện</span>
+                        </div>
+                    </li>
+
+                    <li>
+                        <a class="sidebar-item" href="/Accessory/Index">
+                            <span>Tất cả phụ kiện</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+
+                    @if (accessoryTypes.Count > 0)
+                    {
+                        @foreach (var type in accessoryTypes)
+                        {
+                            <li>
+                                <a class="sidebar-item" href="/Accessory/ByType/@type.AccessoryTypeId">
+                                    <span>
+                                        @if (!string.IsNullOrWhiteSpace(type.Icon))
+                                        {
+                                            <i class="@type.Icon me-1"></i>
+                                        }
+                                        @type.TypeName
+                                    </span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </aside>
+
+            <section class="hero-panel">
+                <div class="hero-art">
+                    <div class="hero-device"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Khuyến mãi nổi bật</span>
+                    </div>
+                    <h1 class="hero-title">@heroTitle</h1>
+                    <p class="hero-subtitle">@heroSubtitle</p>
+                    <div class="hero-actions">
+                        <a class="btn-hero primary" href="#featured-products">
+                            <i class="fas fa-bolt"></i>
+                            <span>Mua ngay</span>
+                        </a>
+                        <a class="btn-hero secondary" href="#category-sections">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Xem danh mục</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    }
+    else
+    {
+        <div class="section-title-row" id="featured-products">
+            <h2>@heroTitle</h2>
+            <a href="/Home/Index">Quay lại trang chủ <i class="fas fa-arrow-right"></i></a>
+        </div>
+    }
+
+    @if (!isFilteredPage && !isSearchPage)
+    {
+        @if (brands.Count > 0)
+        {
+            <div class="brand-strip">
+                <span class="text-uppercase fw-bold me-1" style="font-size: 13px; color: #666;">Thương hiệu:</span>
+                @foreach (var brand in brands.Take(10))
+                {
+                    var initial = string.IsNullOrWhiteSpace(brand) ? "?" : brand.Substring(0, 1).ToUpper();
+                    <a class="brand-chip" asp-controller="Home" asp-action="Brand" asp-route-name="@brand">
+                        <span class="brand-avatar">@initial</span>
+                        <span>@brand</span>
+                    </a>
+                }
+            </div>
+        }
+
+        <div class="feature-strip">
+            @foreach (var feature in features)
+            {
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas @feature.Icon"></i></div>
+                    <div>
+                        <h3>@feature.Title</h3>
+                        <p>@feature.Text</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div id="category-sections"></div>
+
+    @if (sections.Count > 0)
+    {
+        @foreach (var categoryGroup in sections)
+        {
+            <section class="category-section mt-3">
+                <div class="section-title-row">
+                    <h2>@categoryGroup.Key</h2>
+                    <a asp-controller="Home" asp-action="Category" asp-route-name="@categoryGroup.Key">
+                        Xem tất cả <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+
+                <div class="product-grid">
+                    @foreach (var item in categoryGroup.Take(8))
+                    {
+                        <div class="product-card">
+                            <div class="product-media">
+                                <span class="product-badge">Mới</span>
+                                @{ var imagePath = GetProductImage(item); }
+                                @if (!string.IsNullOrEmpty(imagePath))
+                                {
+                                    <img src="@imagePath" alt="@item.ProductName" />
+                                }
+                                else
+                                {
+                                    <i class="fas fa-image" style="font-size: 48px; color: #cfcfcf;"></i>
+                                }
+                            </div>
+
+                            <div class="product-body">
+                                <h3 class="product-name">@item.ProductName</h3>
+
+                                <div class="product-price">
+                                    @if (item.SalePrice.HasValue && item.SalePrice > 0)
+                                    {
+                                        <span class="price-current">@item.SalePrice.Value.ToString("N0") đ</span>
+                                        <span class="price-original">@item.Price.ToString("N0") đ</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="price-current">@item.Price.ToString("N0") đ</span>
+                                    }
+                                </div>
+
+                                <div class="product-actions">
+                                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.ProductId" class="btn-product btn-details">
+                                        <i class="fas fa-eye"></i>
+                                        <span>Xem</span>
+                                    </a>
+                                    <a asp-controller="Cart" asp-action="Add" asp-route-productId="@item.ProductId" class="btn-product btn-add-cart">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <span>Thêm</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    }
+    else
+    {
+        <div class="empty-state mt-3">
+            <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 14px;"></i>
+            <p class="mb-0">Hiện chưa có sản phẩm nào</p>
+        </div>
+    }
+</div>

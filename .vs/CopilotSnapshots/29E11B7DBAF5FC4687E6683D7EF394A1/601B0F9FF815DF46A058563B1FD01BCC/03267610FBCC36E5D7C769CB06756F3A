@@ -1,0 +1,233 @@
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+
+namespace WebDienThoai.Models;
+
+public partial class QuanLyWebDtContext : DbContext
+{
+    public QuanLyWebDtContext()
+    {
+    }
+
+    public QuanLyWebDtContext(DbContextOptions<QuanLyWebDtContext> options)
+        : base(options)
+    {
+    }
+
+    public virtual DbSet<Accessory> Accessories { get; set; }
+
+    public virtual DbSet<AccessoryType> AccessoryTypes { get; set; }
+
+    public virtual DbSet<Cart> Carts { get; set; }
+
+    public virtual DbSet<CartItem> CartItems { get; set; }
+
+    public virtual DbSet<Order> Orders { get; set; }
+
+    public virtual DbSet<OrderItem> OrderItems { get; set; }
+
+    public virtual DbSet<Product> Products { get; set; }
+
+    public virtual DbSet<ProductAccessory> ProductAccessories { get; set; }
+
+    public virtual DbSet<ProductImage> ProductImages { get; set; }
+
+    public virtual DbSet<User> Users { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Accessory>(entity =>
+        {
+            entity.HasKey(e => e.AccessoryId).HasName("PK__Accessor__09C3F09B84BB07F7");
+
+            entity.ToTable("Accessory");
+
+            entity.HasIndex(e => e.AccessoryTypeId, "IX_Accessory_AccessoryTypeId");
+
+            entity.HasIndex(e => e.CompatiblePhone, "IX_Accessory_CompatiblePhone");
+
+            entity.Property(e => e.AccessoryName).HasMaxLength(200);
+            entity.Property(e => e.Brand).HasMaxLength(100);
+            entity.Property(e => e.CompatiblePhone).HasMaxLength(200);
+            entity.Property(e => e.CreatedDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(500);
+            entity.Property(e => e.ImagePath).HasMaxLength(255);
+            entity.Property(e => e.Price).HasColumnType("decimal(18, 0)");
+            entity.Property(e => e.SalePrice).HasColumnType("decimal(18, 0)");
+
+            entity.HasOne(d => d.AccessoryType).WithMany(p => p.Accessories)
+                .HasForeignKey(d => d.AccessoryTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Accessory__AccessoryTypeId");
+        });
+
+        modelBuilder.Entity<AccessoryType>(entity =>
+        {
+            entity.HasKey(e => e.AccessoryTypeId).HasName("PK__Accessor__76778E0D545AD74A");
+
+            entity.ToTable("AccessoryType");
+
+            entity.HasIndex(e => e.TypeName, "UQ__Accessor__D4E7DFA8EE755D81").IsUnique();
+
+            entity.Property(e => e.Description).HasMaxLength(300);
+            entity.Property(e => e.Icon).HasMaxLength(50);
+            entity.Property(e => e.TypeName).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Cart>(entity =>
+        {
+            entity.HasKey(e => e.CartId).HasName("PK__Cart__51BCD7B7D9120CEC");
+
+            entity.ToTable("Cart");
+
+            entity.HasIndex(e => e.UserId, "UQ__Cart__1788CC4D7CBB7FBF").IsUnique();
+
+            entity.HasOne(d => d.User).WithOne(p => p.Cart)
+                .HasForeignKey<Cart>(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Cart__UserId__3F466844");
+        });
+
+        modelBuilder.Entity<CartItem>(entity =>
+        {
+            entity.HasKey(e => e.CartItemId).HasName("PK__CartItem__488B0B0A7F6DEDFF");
+
+            entity.ToTable("CartItem");
+
+            entity.Property(e => e.Quantity).HasDefaultValue(1);
+
+            entity.HasOne(d => d.Cart).WithMany(p => p.CartItems)
+                .HasForeignKey(d => d.CartId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__CartItem__CartId__4316F928");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.CartItems)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__CartItem__Produc__440B1D61");
+        });
+
+        modelBuilder.Entity<Order>(entity =>
+        {
+            entity.HasKey(e => e.OrderId).HasName("PK__Orders__C3905BCF22476D0F");
+
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.PaymentMethod)
+                .HasMaxLength(50)
+                .HasDefaultValue("COD");
+            entity.Property(e => e.ShippingAddress).HasMaxLength(300);
+            entity.Property(e => e.Status)
+                .HasMaxLength(30)
+                .HasDefaultValue("Pending");
+            entity.Property(e => e.TotalAmount).HasColumnType("decimal(18, 0)");
+
+            entity.HasOne(d => d.User).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__Orders__UserId__49C3F6B7");
+        });
+
+        modelBuilder.Entity<OrderItem>(entity =>
+        {
+            entity.HasKey(e => e.OrderItemId).HasName("PK__OrderIte__57ED068144825B0F");
+
+            entity.ToTable("OrderItem");
+
+            entity.Property(e => e.Quantity).HasDefaultValue(1);
+            entity.Property(e => e.UnitPrice).HasColumnType("decimal(18, 0)");
+
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
+                .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__OrderItem__Order__4D94879B");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.OrderItems)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__OrderItem__Produ__4E88ABD4");
+        });
+
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.HasKey(e => e.ProductId).HasName("PK__Products__B40CC6CDED66678F");
+
+            entity.Property(e => e.Brand).HasMaxLength(100);
+            entity.Property(e => e.Category).HasMaxLength(100);
+            entity.Property(e => e.Compatible).HasMaxLength(200);
+            entity.Property(e => e.ImagePath).HasMaxLength(255);
+            entity.Property(e => e.Price).HasColumnType("decimal(18, 0)");
+            entity.Property(e => e.ProductName).HasMaxLength(200);
+            entity.Property(e => e.SalePrice).HasColumnType("decimal(18, 0)");
+        });
+
+        modelBuilder.Entity<ProductAccessory>(entity =>
+        {
+            entity.HasKey(e => e.ProductAccessoryId).HasName("PK__ProductA__9F59DE44AD741ADA");
+
+            entity.ToTable("ProductAccessory");
+
+            entity.HasIndex(e => e.AccessoryId, "IX_ProductAccessory_AccessoryId");
+
+            entity.HasIndex(e => e.ProductId, "IX_ProductAccessory_ProductId");
+
+            entity.HasIndex(e => new { e.ProductId, e.AccessoryId }, "UQ__ProductAccessory").IsUnique();
+
+            entity.Property(e => e.CreatedDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+
+            entity.HasOne(d => d.Accessory).WithMany(p => p.ProductAccessories)
+                .HasForeignKey(d => d.AccessoryId)
+                .HasConstraintName("FK__ProductAccessory__AccessoryId");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.ProductAccessories)
+                .HasForeignKey(d => d.ProductId)
+                .HasConstraintName("FK__ProductAccessory__ProductId");
+        });
+
+        modelBuilder.Entity<ProductImage>(entity =>
+        {
+            entity.HasKey(e => e.ProductImageId).HasName("PK__ProductI__07B2B1B896DF1208");
+
+            entity.ToTable("ProductImage");
+
+            entity.HasIndex(e => e.IsMain, "IX_ProductImage_IsMain");
+
+            entity.HasIndex(e => e.ProductId, "IX_ProductImage_ProductId");
+
+            entity.Property(e => e.ImagePath).HasMaxLength(255);
+
+            entity.HasOne(d => d.Product).WithMany(p => p.ProductImages)
+                .HasForeignKey(d => d.ProductId)
+                .HasConstraintName("FK__ProductImage__ProductId");
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CC4CA25B0974");
+
+            entity.HasIndex(e => e.Email, "UQ__Users__A9D10534BC84635F").IsUnique();
+
+            entity.HasIndex(e => e.UserName, "UQ__Users__C9F2845691C1790A").IsUnique();
+
+            entity.Property(e => e.Address).HasMaxLength(300);
+            entity.Property(e => e.Email).HasMaxLength(100);
+            entity.Property(e => e.FullName).HasMaxLength(100);
+            entity.Property(e => e.Password).HasMaxLength(255);
+            entity.Property(e => e.Phone).HasMaxLength(20);
+            entity.Property(e => e.Role)
+                .HasMaxLength(20)
+                .HasDefaultValue("customer");
+            entity.Property(e => e.UserName).HasMaxLength(50);
+        });
+
+        OnModelCreatingPartial(modelBuilder);
+    }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+}

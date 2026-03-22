@@ -1,0 +1,56 @@
+﻿@using WebDienThoai.ViewComponents
+@model CombinedMenuData
+
+<ul class="dropdown-menu" style="min-width: 250px;">
+    <li>
+        <span class="dropdown-item-text" style="background: var(--light-bg); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+            <i class="fas fa-mobile-alt me-2" style="color: var(--primary-color);"></i>Sản phẩm
+        </span>
+    </li>
+    
+    @if (Model?.Categories != null && Model.Categories.Count > 0)
+    {
+        @foreach (var category in Model.Categories)
+        {
+            <li>
+                <a class="dropdown-item" asp-controller="Home" asp-action="Category" asp-route-name="@category">
+                    <i class="fas fa-tag me-2" style="color: #667eea;"></i>@category
+                </a>
+            </li>
+        }
+    }
+
+    <li><hr class="dropdown-divider" style="margin: 8px 0;"></li>
+
+    <li>
+        <span class="dropdown-item-text" style="background: var(--light-bg); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+            <i class="fas fa-shopping-bag me-2" style="color: var(--primary-color);"></i>Phụ kiện
+        </span>
+    </li>
+
+    <li>
+        <a class="dropdown-item" href="/Accessory/Index">
+            <i class="fas fa-list me-2" style="color: #667eea;"></i>Tất cả phụ kiện
+        </a>
+    </li>
+
+    @if (Model?.AccessoryTypes != null && Model.AccessoryTypes.Count > 0)
+    {
+        @foreach (var type in Model.AccessoryTypes)
+        {
+            <li>
+                <a class="dropdown-item" href="/Accessory/ByType/@type.AccessoryTypeId">
+                    @if (!string.IsNullOrEmpty(type.Icon))
+                    {
+                        <i class="@type.Icon me-2" style="color: #667eea;"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-tag me-2" style="color: #667eea;"></i>
+                    }
+                    @type.TypeName
+                </a>
+            </li>
+        }
+    }
+</ul>

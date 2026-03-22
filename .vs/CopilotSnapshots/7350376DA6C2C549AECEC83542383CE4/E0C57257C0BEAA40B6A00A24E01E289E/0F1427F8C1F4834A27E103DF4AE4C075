@@ -1,0 +1,163 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+using WebDienThoai.Models.ViewModels;
+using System.Text;
+using System.Text.Encodings.Web;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class AccessoryController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index(string? search = null, int? typeId = null)
+        {
+            var query = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+                query = query.Where(a =>
+                    a.AccessoryName.Contains(search) ||
+                    a.Brand.Contains(search) ||
+                    (a.CompatiblePhone != null && a.CompatiblePhone.Contains(search)));
+            }
+
+            if (typeId.HasValue)
+            {
+                query = query.Where(a => a.AccessoryTypeId == typeId.Value);
+            }
+
+            var accessories = query
+                .OrderByDescending(a => a.AccessoryId)
+                .ToList();
+
+            var accessoryTypes = _context.AccessoryTypes.OrderBy(t => t.TypeName).ToList();
+            return View(BuildAccessoryIndexViewModel(accessories, accessoryTypes, search, typeId));
+        }
+
+        public IActionResult Create()
+        {
+            LoadAccessoryTypes();
+            return View(new Accessory());
+        }
+
+        [HttpPost]
+        public IActionResult Create(Accessory accessory)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadAccessoryTypes();
+                return View(accessory);
+            }
+
+            accessory.CreatedDate = DateTime.Now;
+            _context.Accessories.Add(accessory);
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Đã thêm phụ kiện thành công.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var accessory = _context.Accessories.Find(id);
+            if (accessory == null)
+                return NotFound();
+
+            LoadAccessoryTypes();
+            return View(accessory);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, Accessory accessory)
+        {
+            if (id != accessory.AccessoryId)
+                return BadRequest();
+
+            if (!ModelState.IsValid)
+            {
+                LoadAccessoryTypes();
+                return View(accessory);
+            }
+
+            var existing = _context.Accessories.Find(id);
+            if (existing == null)
+                return NotFound();
+
+            existing.AccessoryTypeId = accessory.AccessoryTypeId;
+            existing.AccessoryName = accessory.AccessoryName;
+            existing.Brand = accessory.Brand;
+            existing.CompatiblePhone = accessory.CompatiblePhone;
+            existing.Price = accessory.Price;
+            existing.SalePrice = accessory.SalePrice;
+            existing.Stock = accessory.Stock;
+            existing.ImagePath = accessory.ImagePath;
+            existing.Description = accessory.Description;
+            if (!existing.CreatedDate.HasValue)
+                existing.CreatedDate = DateTime.Now;
+
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Đã cập nhật phụ kiện thành công.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var accessory = _context.Accessories.Find(id);
+            if (accessory != null)
+            {
+                _context.Accessories.Remove(accessory);
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Đã xóa phụ kiện thành công.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private void LoadAccessoryTypes()
+        {
+            ViewBag.AccessoryTypes = _context.AccessoryTypes
+                .OrderBy(t => t.TypeName)
+                .ToList();
+        }
+
+        private static AdminAccessoryIndexViewModel BuildAccessoryIndexViewModel(List<Accessory> accessories, List<AccessoryType> types, string? search, int? currentTypeId)
+        {
+            var html = new StringBuilder();
+            html.AppendLine("<div class=\"page-header\"><div><div class=\"page-title\">Phụ kiện</div><div class=\"page-subtitle\">Quản lý phụ kiện và nhóm phụ kiện</div></div><a href=\"/Admin/Accessory/Create\" class=\"btn-add\"><i class=\"fas fa-plus\"></i> Thêm phụ kiện</a></div>");
+            html.AppendLine("<div class=\"panel\"><div class=\"panel-toolbar\"><form class=\"search-box\" method=\"get\" action=\"/Admin/Accessory/Index\"><i class=\"fas fa-search\" style=\"color:#5a5a72\"></i><input type=\"text\" name=\"search\" value=\"" + HtmlEncoder.Default.Encode(search ?? string.Empty) + "\" placeholder=\"Tìm kiếm phụ kiện...\" /></form><div class=\"toolbar-actions\"><a class=\"chip" + (currentTypeId == null ? " active" : string.Empty) + "\" href=\"/Admin/Accessory/Index\">Tất cả</a>");
+
+            foreach (var type in types.Take(8))
+            {
+                var active = currentTypeId.HasValue && currentTypeId.Value == type.AccessoryTypeId ? " active" : string.Empty;
+                html.AppendLine($"<a class=\"chip{active}\" href=\"/Admin/Accessory/Index?typeId={type.AccessoryTypeId}\">{HtmlEncoder.Default.Encode(type.TypeName)}</a>");
+            }
+            html.AppendLine("</div></div><table><thead><tr><th>Tên phụ kiện</th><th>Loại</th><th>Thương hiệu</th><th>Giá</th><th>Tồn kho</th><th>Hành động</th></tr></thead><tbody>");
+
+            if (accessories.Count > 0)
+            {
+                foreach (var accessory in accessories)
+                {
+                    var stockClass = accessory.Stock <= 0 ? "stock-out" : accessory.Stock < 20 ? "stock-low" : string.Empty;
+                    html.AppendLine($"<tr><td><a href=\"/Admin/Accessory/Edit/{accessory.AccessoryId}\" class=\"name text-decoration-none\">{HtmlEncoder.Default.Encode(accessory.AccessoryName)}</a></td><td><a href=\"/Admin/Accessory/Index?typeId={accessory.AccessoryType?.AccessoryTypeId}\" class=\"type-badge text-decoration-none\" style=\"cursor:pointer;\">{HtmlEncoder.Default.Encode(accessory.AccessoryType?.TypeName ?? "Chưa phân loại")}</a></td><td>{HtmlEncoder.Default.Encode(accessory.Brand)}</td><td><span class=\"price\">{(accessory.SalePrice ?? accessory.Price):N0} ₫</span></td><td><span class=\"{stockClass}\">{accessory.Stock}</span></td><td><div class=\"actions\"><a class=\"btn-action btn-edit\" href=\"/Admin/Accessory/Edit/{accessory.AccessoryId}\">Sửa</a><a class=\"btn-action btn-delete\" href=\"/Admin/Accessory/Delete/{accessory.AccessoryId}\" onclick=\"return confirm('Xóa phụ kiện này?')\">Xóa</a></div></td></tr>");
+                }
+            }
+            else
+            {
+                html.AppendLine("<tr><td colspan=\"6\"><div class=\"empty-state\">Chưa có phụ kiện nào</div></td></tr>");
+            }
+
+            html.AppendLine("</tbody></table></div>");
+            return new AdminAccessoryIndexViewModel { Markup = html.ToString() };
+        }
+    }
+}

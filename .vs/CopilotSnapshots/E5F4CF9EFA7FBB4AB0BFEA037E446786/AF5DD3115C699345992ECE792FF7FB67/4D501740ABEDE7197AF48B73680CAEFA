@@ -1,0 +1,355 @@
+﻿@model List<WebDienThoai.Models.Product>
+
+<style>
+    /* HERO BANNER */
+    .hero-banner {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 40px;
+        margin-bottom: 60px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+    }
+
+    .hero-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        filter: blur(40px);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 500px;
+    }
+
+    .hero-banner h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+    }
+
+    .hero-banner p {
+        font-size: 18px;
+        margin-bottom: 28px;
+        opacity: 0.95;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 50px;
+        padding: 8px 16px;
+        font-size: 13px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .btn-hero {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 12px 32px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-hero:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 36px;
+        margin-top: 40px;
+        position: relative;
+        padding-bottom: 16px;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+    }
+
+    /* PRODUCT GRID */
+    .products-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 24px;
+        margin-bottom: 60px;
+    }
+
+    .product-card {
+        background: white;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .product-card:hover {
+        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        transform: translateY(-4px);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #f5f5f7 0%, #f0f0f0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: #34C759;
+        color: white;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .product-body {
+        padding: 18px 16px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 10px;
+        line-height: 1.4;
+        min-height: 36px;
+    }
+
+    .product-price {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        flex-grow: 1;
+    }
+
+    .price-current {
+        font-size: 18px;
+        font-weight: 700;
+        color: #667eea;
+    }
+
+    .price-original {
+        font-size: 13px;
+        color: #86868b;
+        text-decoration: line-through;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .btn-product {
+        flex: 1;
+        padding: 10px 12px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-details {
+        background: #f5f5f7;
+        color: #667eea;
+        border: 1px solid #e5e5ea;
+    }
+
+    .btn-details:hover {
+        background: #e8e8ed;
+    }
+
+    .btn-add-cart {
+        background: #667eea;
+        color: white;
+    }
+
+    .btn-add-cart:hover {
+        background: #5568d3;
+    }
+
+    /* CATEGORIES */
+    .categories-scroll {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 12px;
+        margin-bottom: 36px;
+    }
+
+    .category-chip {
+        padding: 10px 18px;
+        background: #f5f5f7;
+        border: 1px solid #e5e5ea;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .category-chip:hover {
+        background: #e8e8ed;
+        border-color: #667eea;
+    }
+
+    .category-chip.active {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width: 768px) {
+        .hero-banner {
+            padding: 40px 24px;
+        }
+
+        .hero-banner h1 {
+            font-size: 32px;
+        }
+
+        .products-container {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+    <div class="hero-content">
+        <span class="hero-badge">✨ Nâng cấp công nghệ</span>
+        <h1>Điện thoại tốt nhất</h1>
+        <p>Khám phá bộ sưu tập điện thoại mới nhất với công nghệ hiện đại nhất</p>
+        <button class="btn-hero">Khám phá ngay</button>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories-scroll">
+    <div class="category-chip active">
+        <i class="fas fa-star"></i> Tất cả
+    </div>
+    <div class="category-chip">
+        <i class="fab fa-apple"></i> Apple
+    </div>
+    <div class="category-chip">
+        <i class="fab fa-android"></i> Samsung
+    </div>
+    <div class="category-chip">
+        <i class="fas fa-mobile-alt"></i> Xiaomi
+    </div>
+    <div class="category-chip">
+        <i class="fas fa-mobile-alt"></i> OPPO
+    </div>
+</div>
+
+<!-- PRODUCTS TITLE -->
+<h2 class="section-title" id="products">Sản phẩm nổi bật</h2>
+
+<!-- PRODUCTS GRID -->
+@if (Model != null && Model.Count > 0)
+{
+    <div class="products-container">
+        @foreach (var item in Model)
+        {
+            <div class="product-card">
+                <div class="product-image">
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="@item.ProductName" />
+                    }
+                    else
+                    {
+                        <i class="fas fa-image" style="font-size: 48px; color: #ccc;"></i>
+                    }
+                    <span class="product-badge">Mới</span>
+                </div>
+
+                <div class="product-body">
+                    <h6 class="product-name">@item.ProductName</h6>
+
+                    <div class="product-price">
+                        @if (item.SalePrice.HasValue && item.SalePrice > 0)
+                        {
+                            <span class="price-current">@item.SalePrice?.ToString("N0") đ</span>
+                            <span class="price-original">@item.Price.ToString("N0") đ</span>
+                        }
+                        else
+                        {
+                            <span class="price-current">@item.Price.ToString("N0") đ</span>
+                        }
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="/Home/Details/@item.ProductId" class="btn-product btn-details">
+                            <i class="fas fa-eye"></i> Xem
+                        </a>
+                        <a href="/Cart/Add?productId=@item.ProductId" class="btn-product btn-add-cart">
+                            <i class="fas fa-shopping-bag"></i> Thêm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div style="text-align: center; padding: 60px 20px;">
+        <i class="fas fa-inbox" style="font-size: 48px; color: #ccc; margin-bottom: 16px; display: block;"></i>
+        <p style="color: #86868b; font-size: 16px;">Hiện chưa có sản phẩm nào</p>
+    </div>
+}

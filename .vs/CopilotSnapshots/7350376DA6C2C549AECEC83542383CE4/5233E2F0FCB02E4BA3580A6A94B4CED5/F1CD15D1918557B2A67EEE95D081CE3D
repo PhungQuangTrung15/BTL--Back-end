@@ -1,0 +1,102 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Controllers
+{
+    public class AccessoryController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public AccessoryController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .ToList();
+            return View(accessories);
+        }
+
+        public IActionResult ByType(int? id = null, int? typeId = null)
+        {
+            var effectiveTypeId = typeId ?? id;
+            if (!effectiveTypeId.HasValue)
+                return NotFound();
+
+            var type = _context.AccessoryTypes.Find(effectiveTypeId.Value);
+            if (type == null)
+                return NotFound();
+
+            var typeName = type.TypeName?.Trim() ?? string.Empty;
+            var isHeadphoneType = typeName.Contains("tai nghe", StringComparison.OrdinalIgnoreCase);
+
+            var accessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .ToList();
+
+            if (isHeadphoneType)
+            {
+                accessories = accessories
+                    .Where(a => a.AccessoryTypeId == effectiveTypeId.Value ||
+                        (a.AccessoryName != null && (
+                            a.AccessoryName.Contains("AirPods", StringComparison.OrdinalIgnoreCase) ||
+                            a.AccessoryName.Contains("tai nghe", StringComparison.OrdinalIgnoreCase) ||
+                            a.AccessoryName.Contains("headphone", StringComparison.OrdinalIgnoreCase) ||
+                            a.AccessoryName.Contains("earbud", StringComparison.OrdinalIgnoreCase) ||
+                            a.AccessoryName.Contains("buds", StringComparison.OrdinalIgnoreCase))) ||
+                        (a.Description != null && (
+                            a.Description.Contains("tai nghe", StringComparison.OrdinalIgnoreCase) ||
+                            a.Description.Contains("headphone", StringComparison.OrdinalIgnoreCase) ||
+                            a.Description.Contains("earbud", StringComparison.OrdinalIgnoreCase) ||
+                            a.Description.Contains("buds", StringComparison.OrdinalIgnoreCase))) ||
+                        (a.CompatiblePhone != null && a.CompatiblePhone.Contains("tai nghe", StringComparison.OrdinalIgnoreCase)))
+                    .ToList();
+            }
+
+            ViewBag.TypeName = type.TypeName;
+            ViewBag.TypeIcon = type.Icon;
+
+            return View("Index", accessories);
+        }
+
+        public IActionResult Details(int id)
+        {
+            var accessory = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .Include(a => a.ProductAccessories)
+                    .ThenInclude(pa => pa.Product)
+                .FirstOrDefault(a => a.AccessoryId == id);
+
+            if (accessory == null)
+                return NotFound();
+
+            ViewBag.RelatedAccessories = _context.Accessories
+                .Include(a => a.AccessoryType)
+                .Where(a => a.AccessoryTypeId == accessory.AccessoryTypeId && a.AccessoryId != accessory.AccessoryId)
+                .OrderByDescending(a => a.Stock)
+                .Take(8)
+                .ToList();
+
+            return View(accessory);
+        }
+
+        public IActionResult ByProduct(int productId)
+        {
+            var accessories = _context.ProductAccessories
+                .Include(pa => pa.Accessory)
+                .ThenInclude(a => a.AccessoryType)
+                .Where(pa => pa.ProductId == productId)
+                .Select(pa => pa.Accessory)
+                .ToList();
+
+            var product = _context.Products.Find(productId);
+            ViewBag.ProductName = product?.ProductName;
+
+            return View("Index", accessories);
+        }
+    }
+}

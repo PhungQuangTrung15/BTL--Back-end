@@ -1,0 +1,100 @@
+﻿using Microsoft.EntityFrameworkCore;
+using WebDienThoai.Models;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<DienthoaiContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("MyStoreCtx")));
+
+builder.Services.AddControllersWithViews();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+var app = builder.Build();
+
+// Auto create ProductImage table if not exists
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<DienthoaiContext>();
+    try
+    {
+        var connection = context.Database.GetDbConnection();
+        connection.Open();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = @"
+                IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ProductImage]') AND type in (N'U'))
+                BEGIN
+                    CREATE TABLE ProductImage (
+                        ProductImageId INT IDENTITY(1,1) PRIMARY KEY,
+                        ProductId INT NOT NULL,
+                        ImagePath NVARCHAR(255) NOT NULL,
+                        IsMain BIT NOT NULL DEFAULT 0,
+                        DisplayOrder INT NOT NULL DEFAULT 0,
+                        CONSTRAINT FK__ProductImage__ProductId FOREIGN KEY (ProductId) REFERENCES Products(ProductId) ON DELETE CASCADE
+                    );
+
+                    CREATE INDEX IX_ProductImage_ProductId ON ProductImage(ProductId);
+                    CREATE INDEX IX_ProductImage_IsMain ON ProductImage(IsMain);
+
+                    INSERT INTO ProductImage (ProductId, ImagePath, IsMain, DisplayOrder)
+                    SELECT ProductId, ImagePath, 1, 0
+                    FROM Products
+                    WHERE ImagePath IS NOT NULL;
+                END";
+            command.ExecuteNonQuery();
+        }
+        connection.Close();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error creating ProductImage table: {ex.Message}");
+    }
+}
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseSession();
+
+app.UseAuthorization();
+
+// Middleware kiểm tra admin
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value?.ToLower() ?? "";
+    if (path.StartsWith("/admin"))
+    {
+        var role = context.Session.GetString("Role");
+        if (role != "admin")
+        {
+            context.Response.Redirect("/Account/Login");
+            return;
+        }
+    }
+    await next.Invoke();
+});
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+);
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();

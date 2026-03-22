@@ -1,0 +1,193 @@
+﻿@using WebDienThoai.Models
+@model Product
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #333;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .form-subtitle {
+        text-align: center;
+        color: #999;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        transition: all 0.3s;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #4facfe;
+        box-shadow: 0 0 8px rgba(79,172,254,0.3);
+        background-color: #f8faff;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(79,172,254,0.4);
+    }
+
+    .btn-cancel {
+        background: #f0f0f0;
+        color: #333;
+    }
+
+    .btn-cancel:hover {
+        background: #e0e0e0;
+    }
+
+    .price-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    @@media (max-width: 600px) {
+        .form-container {
+            padding: 20px;
+            margin: 15px auto;
+        }
+
+        .form-row,
+        .price-row {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <h2>📝 Sửa sản phẩm</h2>
+    <p class="form-subtitle">Cập nhật thông tin sản phẩm</p>
+
+    <form method="post" asp-action="Edit" asp-controller="Product" asp-area="Admin">
+        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+        <div class="form-group">
+            <label>Tên sản phẩm <span style="color: red;">*</span></label>
+            <input name="ProductName" value="@Model.ProductName" required placeholder="Nhập tên sản phẩm" />
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Hãng <span style="color: red;">*</span></label>
+                <input name="Brand" value="@Model.Brand" required placeholder="VD: Apple, Samsung" />
+            </div>
+
+            <div class="form-group">
+                <label>Danh mục <span style="color: red;">*</span></label>
+                <input name="Category" value="@Model.Category" required placeholder="VD: iPhone, Smartphone" />
+            </div>
+        </div>
+
+        <div class="price-row">
+            <div class="form-group">
+                <label>Giá (VNĐ) <span style="color: red;">*</span></label>
+                <input name="Price" type="number" step="1000" value="@Model.Price" required placeholder="Giá bán" />
+            </div>
+
+            <div class="form-group">
+                <label>Giá khuyến mãi (VNĐ)</label>
+                <input name="SalePrice" type="number" step="1000" value="@Model.SalePrice" placeholder="Để trống nếu không có" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tồn kho <span style="color: red;">*</span></label>
+                <input name="Stock" type="number" value="@Model.Stock" required placeholder="Số lượng tồn kho" />
+            </div>
+
+            <div class="form-group">
+                <label>Đường dẫn ảnh</label>
+                <input name="ImagePath" value="@Model.ImagePath" placeholder="VD: /images/product.jpg" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tương thích với</label>
+            <textarea name="Compatible" rows="3" placeholder="Mô tả sản phẩm tương thích với...">@Model.Compatible</textarea>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-submit">💾 Lưu thay đổi</button>
+            <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn-cancel">❌ Hủy</a>
+        </div>
+    </form>
+</div>

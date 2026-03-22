@@ -1,0 +1,126 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using WebDienThoai.Models;
+using WebDienThoai.Models.ViewModels;
+using System.Text;
+using System.Text.Encodings.Web;
+
+namespace WebDienThoai.Controllers
+{
+    public class CartController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public CartController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+        public IActionResult Index()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToAction("Login", "Account");
+
+            var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+
+            if (cart == null)
+                return View(new List<CartViewModel>());
+
+            var items = _context.CartItems
+                .Where(c => c.CartId == cart.CartId)
+                .Select(c => new CartViewModel
+                {
+                    CartItemId = c.CartItemId,
+                    ProductName = _context.Products.Where(p => p.ProductId == c.ProductId).Select(p => p.ProductName).FirstOrDefault() ?? string.Empty,
+                    Price = _context.Products.Where(p => p.ProductId == c.ProductId).Select(p => p.Price).FirstOrDefault(),
+                    Quantity = c.Quantity,
+                    ImagePath = _context.Products
+                        .Where(p => p.ProductId == c.ProductId)
+                        .Select(p => p.ProductImages
+                            .OrderByDescending(pi => pi.IsMain)
+                            .ThenBy(pi => pi.DisplayOrder)
+                            .Select(pi => pi.ImagePath)
+                            .FirstOrDefault() ?? p.ImagePath)
+                        .FirstOrDefault() ?? string.Empty
+                })
+                .ToList();
+
+            return View(BuildCartIndexViewModel(items));
+        }
+        public IActionResult Add(int productId)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToAction("Login", "Account");
+
+            var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+
+            if (cart == null)
+            {
+                cart = new Cart { UserId = userId.Value };
+                _context.Carts.Add(cart);
+                _context.SaveChanges();
+            }
+
+            var item = _context.CartItems
+                .FirstOrDefault(c => c.CartId == cart.CartId && c.ProductId == productId);
+
+            if (item == null)
+            {
+                _context.CartItems.Add(new CartItem
+                {
+                    CartId = cart.CartId,
+                    ProductId = productId,
+                    Quantity = 1
+                });
+            }
+            else
+            {
+                item.Quantity++;
+            }
+
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+        public IActionResult Remove(int id)
+        {
+            var item = _context.CartItems.Find(id);
+
+            if (item != null)
+            {
+                _context.CartItems.Remove(item);
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public IActionResult UpdateQuantity(int cartItemId, int quantity)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToAction("Login", "Account");
+
+            var cart = _context.Carts.FirstOrDefault(c => c.UserId == userId);
+            if (cart == null)
+                return RedirectToAction(nameof(Index));
+
+            var item = _context.CartItems.FirstOrDefault(c => c.CartItemId == cartItemId && c.CartId == cart.CartId);
+            if (item == null)
+                return RedirectToAction(nameof(Index));
+
+            if (quantity <= 0)
+            {
+                _context.CartItems.Remove(item);
+            }
+            else
+            {
+                item.Quantity = quantity;
+            }
+
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

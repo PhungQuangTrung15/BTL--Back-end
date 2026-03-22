@@ -1,0 +1,72 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using WebDienThoai.Models;
+
+namespace WebDienThoai.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class UserController : Controller
+    {
+        private readonly DienthoaiContext _context;
+
+        public UserController(DienthoaiContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult Index()
+        {
+            var users = _context.Users
+                .OrderByDescending(u => u.UserId)
+                .ToList();
+
+            ViewBag.TotalUsers = users.Count;
+            ViewBag.AdminCount = users.Count(u => string.Equals(u.Role, "admin", StringComparison.OrdinalIgnoreCase));
+            ViewBag.CustomerCount = users.Count(u => string.Equals(u.Role, "customer", StringComparison.OrdinalIgnoreCase));
+            return View(users);
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var user = _context.Users.Find(id);
+            if (user == null)
+                return NotFound();
+
+            return View(user);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, User user)
+        {
+            if (id != user.UserId)
+                return BadRequest();
+
+            var existing = _context.Users.Find(id);
+            if (existing == null)
+                return NotFound();
+
+            existing.Email = user.Email;
+            existing.UserName = user.UserName;
+            existing.FullName = user.FullName;
+            existing.Phone = user.Phone;
+            existing.Address = user.Address;
+            existing.Role = user.Role;
+
+            _context.SaveChanges();
+            TempData["SuccessMessage"] = "Đã cập nhật thành viên.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var user = _context.Users.Find(id);
+            if (user != null)
+            {
+                _context.Users.Remove(user);
+                _context.SaveChanges();
+                TempData["SuccessMessage"] = "Đã xóa thành viên.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}
